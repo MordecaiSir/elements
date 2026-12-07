@@ -2,7 +2,7 @@
 <elements>
 	<info>
 		<name>The Ancient Scribe</name>
-		<update version="1.0.0">
+		<update version="1.0.1">
 			<file name="warlock-father-of-malevolence.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/warlock-father-of-malevolence.xml" />
 		</update>
 	</info>
@@ -33,8 +33,8 @@
 
 	<element name="Expanded Spell List" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_MALEVOLENCE_EXPANDED_SPELL_LIST">
 		<description>
-			<p>Father of Malevolence lets you choose from an expanded list of spells when you learn a warlock spell. The following spells are added to the warlock spell list for you.</p>
-			<h5 class="caption">MALEVOLENCE EXPANDED SPELLS</h5>
+			<p>The magic of your patron ensures you always have certain spells ready; when you reach a Warlock level specified in the Father of Malevolence Spells table, you thereafter always have the listed spells prepared.</p>
+			<h5 class="caption">FATHER OF MALEVOLENCE SPELLS</h5>
 			<table>
 				<thead>
 					<tr><td>Spell Level</td><td>Spells</td></tr>
@@ -47,22 +47,26 @@
 			</table>
 		</description>
 		<sheet display="false" />
-        <spellcasting name="Warlock" extend="true">
-			<extend>ID_PHB_SPELL_DISSONANT_WHISPERS</extend>
-			<extend>ID_PHB_SPELL_RAY_OF_SICKNESS</extend>
-			<extend>ID_PHB_SPELL_CROWN_OF_MADNESS</extend>
-			<extend>ID_PHB_SPELL_BLINDNESS_DEAFNESS</extend>
-			<extend>ID_PHB_SPELL_BESTOW_CURSE</extend>
-			<extend>ID_PHB_SPELL_VAMPIRIC_TOUCH</extend>
-			<extend>ID_PHB_SPELL_LIFE_TRANSFERENCE</extend>
-			<extend>ID_PHB_SPELL_BLIGHT</extend>
-			<extend>ID_PHB_SPELL_SHADOW_OF_MOIL</extend>
-			<extend>ID_PHB_SPELL_VITRIOLIC_SPHERE</extend>
-            <extend>ID_PHB_SPELL_ENERVATION</extend>
-            <extend>ID_PHB_SPELL_HOLD_MONSTER</extend>
-            <extend>ID_PHB_SPELL_CONTAGION</extend>
-            <extend>ID_PHB_SPELL_DOMINATE_PERSON</extend>
-		</spellcasting>
+		<rules>
+          <grant type="Spell" id="ID_PHB_SPELL_DISSONANT_WHISPERS" spellcasting="Warlock"/>
+		  <grant type="Spell" id="ID_PHB_SPELL_RAY_OF_SICKNESS" spellcasting="Warlock" />
+
+		  <grant type="Spell" id="ID_PHB_SPELL_CROWN_OF_MADNESS" spellcasting="Warlock" level="3"/>
+		  <grant type="Spell" id="ID_PHB_SPELL_BLINDNESS_DEAFNESS" spellcasting="Warlock" level="3"/>
+
+		  <grant type="Spell" id="ID_PHB_SPELL_BESTOW_CURSE" spellcasting="Warlock" level="5"/>
+		  <grant type="Spell" id="ID_PHB_SPELL_VAMPIRIC_TOUCH" spellcasting="Warlock" level="5"/>
+		  <grant type="Spell" id="ID_XGTE_SPELL_LIFE_TRANSFERENCE" spellcasting="Warlock" level="5"/>
+
+		  <grant type="Spell" id="ID_PHB_SPELL_BLIGHT" spellcasting="Warlock" level="7"/>
+		  <grant type="Spell" id="ID_XGTE_SPELL_SHADOW_OF_MOIL" spellcasting="Warlock" level="7"/>
+		  <grant type="Spell" id="ID_XGTE_SPELL_VITRIOLIC_SPHERE" spellcasting="Warlock" level="7"/>
+
+		  <grant type="Spell" id="ID_XGTE_SPELL_ENERVATION" spellcasting="Warlock" level="9"/>
+		  <grant type="Spell" id="ID_PHB_SPELL_HOLD_MONSTER" spellcasting="Warlock" level="9"/>
+		  <grant type="Spell" id="ID_PHB_SPELL_CONTAGION" spellcasting="Warlock" level="9"/>
+		  <grant type="Spell" id="ID_PHB_SPELL_DOMINATE_PERSON" spellcasting="Warlock" level="9"/>
+		</rules>
 	</element>
 
 <!-- Cruelty -->
@@ -120,8 +124,8 @@
           You ignore {{cruelty:type}} resistance.</description>
 		</sheet>
         <rules>
-            <stat name="mts:damage" value="1" bonus="base" />
-			<stat name="mts:damage" value="charisma:modifier" bonus="base" />
+          <stat name="mts:damage" value="1" bonus="base" />
+		  <stat name="mts:damage" value="charisma:modifier" bonus="base" />
           <grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_ACID" requirements="ID_MS_VRPG_ARCHETYPE_FEATURE_MALEVOLENCE_CRUELTY_TYPE_SELECTION_ACID"/>
           <grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_NECROTIC" requirements="ID_MS_VRPG_ARCHETYPE_FEATURE_MALEVOLENCE_CRUELTY_TYPE_SELECTION_NECROTIC"/>
           <grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_POISON" requirements="ID_MS_VRPG_ARCHETYPE_FEATURE_MALEVOLENCE_CRUELTY_TYPE_SELECTION_POISON"/>

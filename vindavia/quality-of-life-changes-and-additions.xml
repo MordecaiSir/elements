@@ -3,8 +3,8 @@
 	<info>
 		<name>Quality of Life</name>
 		<description>Elements that should've been part of the app itself</description>
-		<update version="0.1.2">
-			<file name="internal.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/quality-of-life-changes-and-additions.xml" />
+		<update version="0.1.3">
+			<file name="quality-of-life-changes-and-additions.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/quality-of-life-changes-and-additions.xml" />
 		</update>
 	</info>
 
