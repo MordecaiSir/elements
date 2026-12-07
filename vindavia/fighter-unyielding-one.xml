@@ -2,7 +2,7 @@
 <elements>
 	<info>
 		<name>Rune Carver</name>
-		<update version="1.0.1">
+		<update version="1.0.2">
 			<file name="fighter-rune-carver.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/fighter-rune-carver.xml" />
 		</update>
 	</info>
@@ -12,10 +12,10 @@
 	<element name="Unyielding One" type="Archetype" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FIGHTER_UNYIELDING_ONE">
 		<supports>Martial Archetype</supports>
 		<description>
-			<p>Renowned for unwavering loyalty, unmatched courage, and an unbreakable will to protect, you stand as the shield of all who deserve defending. You do not fear wounds—you embrace them. Every scar etched upon your body is proof of a life spared through your sacrifice. Pain is not your burden, but your purpose. You wear every wound with pride, for each one is a testament to your resolve.
+			<p>Renowned for unwavering loyalty, unmatched courage, and an unbreakable will to protect, you stand as the shield of all who deserve defending. You do not fear wounds—you embrace them. Every scar etched upon your body is proof of a life spared through your sacrifice. Pain is not your burden, but your purpose. You wear every wound with pride, for each one is a testament to your resolve.</p>
 			
-			When he left his side of allies and go face to face with enemy, he said one thing to the them. I like it when my bite marks cut through my skin.
-            "Your enemies most vulnerable time is when they hit YOU." - Krazgral 'Thousand Scarred King'</p>
+			<p>When he left his side of allies and go face to face with enemy, he said one thing to the them. I like it when my bite marks cut through my skin.</p>
+            <p>"Your enemies most vulnerable time is when they hit YOU." - Krazgral 'Thousand Scarred King'</p>
 			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_UNYIELDING_ONE_DONT_FEEL_ANYTHING" />
 			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_UNYIELDING_ONE_GUARD_BREAKER" />
 			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_UNYIELDING_ONE_IM_STILL_HERE" />
@@ -38,10 +38,10 @@
 
 	<element name="Don't Feel Anything" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_UNYIELDING_ONE_DONT_FEEL_ANYTHING">
 		<description>
-			<p>When you take damage, you can choose to gain resistance to that damage type until end of combat. You can use this feature twice per long rest and this resistance is not applied for the triggering damage. After reaching level 10 you can use this feature thrice and at level 20 you can use this feature four times.</p>
+			<p>At 3rd level. When you take damage, you can choose to gain resistance to that damage type until end of combat. You can use this feature twice per combat and this resistance is not applied for the triggering damage. After reaching level 10 you can use this feature thrice and at level 20 you can use this feature four times.</p>
 		</description>
 		<sheet usage="{{dont feel anything:use}} / Per Combat">
-			<p>When you take damage, you can choose to gain resistance to that damage type until end of combat</p>
+			<p>When you take damage, you can choose to gain resistance to that damage type until end of combat.</p>
 		</sheet>
         <rules>
         <stat name="dont feel anything:use" value="2" bonus="base"/>
@@ -54,18 +54,23 @@
 
 	<element name="Guard Breaker" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_UNYIELDING_ONE_GUARD_BREAKER">
 		<description>
-			<p>Your attacks remove some armor from target, for an attack you make your target suffers -1 penalty to their AC. This feature can be used once per turn. If there is no physical armor that you can remove, you cannot use this feature. This effect stacks and lasts until the end of combat or the target uses its action to wear that armor you removed.</p>
+			<p>At 7th level. Your attacks remove some armor from target, for an attack you make your target suffers -1 penalty to their AC. This feature can be used once per turn. If there is no physical armor that you can remove, you cannot use this feature. This effect stacks and lasts until the end of combat or the target uses its action to wear that armor you removed.</p>
+			<p>At 15th level. This feature can be used twice per turn.</p>
 		</description>
-		<sheet usage="1 / Per Turn">
-			<p>When you attack, your target suffer -1 penalty to their AC. If there is no physical armor that you can remove, you cannot use this feature. This effect can stack.</p>
+		<sheet usage="{{guardbreaker:use}} / Per Turn">
+			<p>When you attack, your target suffer -1 penalty to their AC. If there is no physical armor that you can remove, you cannot use this feature. This effect can stack. They can reduce this penalty by 2, using their action to wear some armor they lose.</p>
 		</sheet>
+		<rules>
+        <stat name="guardbreaker:use" value="1" bonus="base"/>
+        <stat name="guardbreaker:use" value="1" level="15"/>
+        </rules>
 	</element>
 
   <!-- I'm Still Here -->
 
 	<element name="I'm Still Here" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_UNYIELDING_ONE_IM_STILL_HERE">
 		<description>
-			<p>When a creature within 5 feet of you attacks someone other than you, you can use your reaction to take the damage by simply putting your self in front of the attack. Or if this is a spell that forces you and others to roll a saving throw, you can use this feature to grant your allies advantage on that saving throw with this reaction by giving yourself disadvantage.</p>
+			<p>At 10th level. When a creature within 5 feet of you attacks someone other than you, you can use your reaction to take the damage by simply putting your self in front of the attack. Or if this is a spell that forces you and others to roll a saving throw, you can use this feature to grant your allies advantage on that saving throw with this reaction by giving yourself disadvantage.</p>
 		</description>
 		<sheet usage="Reaction">
 			<p>When a creature within 5 feet of you attacks someone other than you, you can use your reaction to take the damage. If this is a spell that forces you and others to roll a saving throw, you can grant your allies advantage on that saving throw with this reaction by giving yourself disadvantage.</p>
@@ -76,7 +81,7 @@
 
 	<element name="Payback" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_UNYIELDING_ONE_PAYBACK">
 		<description>
-			<p>Whenever a creature within 5 feet of you hits you with an attack or spell, you can use reaction to make one attack against them. If you use your I'm Still Here feature, you can make this one attack within the same reaction.</p>
+			<p>At 15th level. Whenever a creature within 5 feet of you hits you with an attack or spell, you can use reaction to make one attack against them. If you use your I'm Still Here feature, you can make this one attack within the same reaction.</p>
 		</description>
 		<sheet usage="Reaction">
 			<p>Whenever a creature within 5 feet of you hits you with an attack or spell, you can use reaction to make one attack against them. If you use your I'm Still Here feature, you can make this one attack within the same reaction.</p>
@@ -87,7 +92,7 @@
 
 	<element name="Reactive" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_UNYIELDING_ONE_REACTIVE">
 		<description>
-			<p>You can use 2 reactions.</p>
+			<p>At 18th level. You can use 2 reactions.</p>
 		</description>
 		<sheet>
 			<p>You can use 2 reactions.</p>

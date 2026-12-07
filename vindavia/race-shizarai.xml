@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<elements>
+	<info>
+		<name>Shizarai</name>
+		<update version="0.1.0">
+			<file name="race-shizarai.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/race-shizarai.xml" />
+		</update>
+	</info>
+
+	<element name="Shizarai" type="Race" source="Vindavia RPG" id="ID_MS_VRPG_RACE_SHIZARAI">
+		<description>
+			<p class="flavor">The Shizarai are a people with an insatiable hunger for the exotic and the rare, and they never give up the pursuit of what they desire. From the outside they can resemble other races, which is deceptive to those who do not know them. But when they lay eyes on a rare piece they wish to add to their collection, they may lose control.</p>
+			<h4>THE MASK OF THE SOUL</h4>
+			<p>A mask appears on a Shizarai's face at birth. This mask represents their soul and their future personality, and it plays a great role in understanding who a Shizarai is. They are generally neutral beings, though there are exceptions. A Shizarai's mask is extremely hard to break, as it is the symbol of their soul and desires. But if the mask is ever broken, it means certain death.</p>
+			<p class="indent">The habit of keeping their faces behind a mask is an important clue to their identity. A Shizarai may carry the physical traits of other races, but most of the time they take a human form. Their height and slightly longer limbs set them apart from humans. They do not need to eat or drink; instead they feed on magical energy, souls or memories, which is why most Shizarai look thin and frail.</p>
+			<h4>LOSING CONTROL</h4>
+			<p>When they lose control of their emotions, their appearance changes. The mask begins to move as if it were part of the face, the eyes darken, and tiny white dots appear where the pupils should be. A black, smoke-like substance spills from their body and mouth. This is the true form of their soul and body. Shizarai are persuasive and hypnotic speakers, yet they are known for their honesty. It is common among them to give something of equal value in return for what they take.</p>
+			<p class="indent">A Shizarai can return to their true form. Those who are confident and see no point in hiding remain in their black, smoke-like form, their mask taking the place of their head. They do not die of old age, but if their wants and desires are exhausted, their existence comes to an end.</p>
+			<h4>SHIZARAI TRAITS</h4>
+			<p>Your nature as a being of mask and smoke manifests in a variety of traits you share with other Shizarai.</p>
+			<p>
+			<span class="feature">Ability Score Increase.</span>Your Charisma score increases by 2, and your Dexterity score increases by 1.
+			<br />
+			<span class="feature">Age.</span>Shizarai do not die of old age. They reach adulthood at around 20 years, but their existence ends when their wants and desires are exhausted.
+			<br />
+			<span class="feature">Alignment.</span>Shizarai are generally neutral beings, though there are exceptions.
+			<br />
+			<span class="feature">Size.</span>Shizarai are taller than humans and have slightly longer limbs, but are thin and frail. Your size is Medium.
+			<br />
+			<span class="feature">Speed.</span>Your base walking speed is 30 feet.
+			<br />
+			<span class="feature">Mask of the Soul.</span>A mask on your face represents your soul. It is extremely hard to break, but if it is destroyed, you die.
+			<br />
+			<span class="feature">Feeder of Souls.</span>You do not need to eat or drink. You are sustained by magical energy, souls or memories.
+			<br />
+			<span class="feature">Silver Tongue.</span>You have proficiency in the Persuasion skill.
+			<br />
+			<span class="feature">Collector's Eye.</span>You have advantage on Intelligence (Investigation) checks to appraise rare or exotic objects.
+			<br />
+			<span class="feature">Unveiled Form.</span>When you lose control of your emotions, your true form shows. Once per long rest, you can unveil it as a bonus action for 1 minute. You have advantage on Charisma (Intimidation) checks.
+			<br />
+			<span class="feature">Languages.</span>You can speak, read, and write Common and one other language of your choice.
+			<br />
+			</p>
+		</description>
+		<sheet display="false" />
+		<setters>
+			<set name="height" modifier="2d8">5'10"</set>
+			<set name="weight" modifier="2d4">100 lb.</set>
+		</setters>
+		<rules>
+			<stat name="charisma" value="2" requirements="!ID_MS_VRPG_GRANTS_SHIZARAI_VARIANT" />
+			<stat name="dexterity" value="1" requirements="!ID_MS_VRPG_GRANTS_SHIZARAI_VARIANT" />
+			<stat name="innate speed" value="30" bonus="base" />
+			<grant type="Size" id="ID_SIZE_MEDIUM" />
+			<grant type="Language" id="ID_LANGUAGE_COMMON" />
+			<select type="Language" name="Language (Shizarai)" supports="Standard||Exotic" />
+			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_MASK_OF_THE_SOUL" />
+			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_FEEDER_OF_SOULS" />
+			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_SILVER_TONGUE" requirements="!ID_MS_VRPG_GRANTS_SHIZARAI_REPLACES_SILVER_TONGUE" />
+			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_COLLECTORS_EYE" requirements="!ID_MS_VRPG_GRANTS_SHIZARAI_REPLACES_COLLECTORS_EYE" />
+			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_UNVEILED_FORM" />
+			<select type="Race Variant" name="Shizarai Variant" supports="Shizarai" optional="true" />
+			<select type="Racial Trait" name="Optional Trait (Shizarai)" supports="Shizarai Optional" optional="true" />
+		</rules>
+	</element>
+
+	<!-- Mask of the Soul -->
+
+	<element name="Mask of the Soul" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_MASK_OF_THE_SOUL">
+		<description>
+			<p>A mask appears on your face at birth. It represents your soul and your future personality. It is extremely hard to break, as it is the symbol of your soul and desires. If your mask is destroyed, you die.</p>
+		</description>
+		<sheet>
+			<description>A mask on your face represents your soul. If it is destroyed, you die.</description>
+		</sheet>
+	</element>
+
+	<!-- Feeder of Souls -->
+
+	<element name="Feeder of Souls" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_FEEDER_OF_SOULS">
+		<description>
+			<p>You do not need to eat or drink. Instead, you are sustained by magical energy, souls or memories.</p>
+		</description>
+		<sheet>
+			<description>You do not need to eat or drink. You are sustained by magical energy, souls or memories.</description>
+		</sheet>
+	</element>
+
+	<!-- Silver Tongue -->
+
+	<element name="Silver Tongue" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_SILVER_TONGUE">
+		<description>
+			<p>Shizarai are persuasive and hypnotic speakers. You have proficiency in the Persuasion skill.</p>
+		</description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Proficiency" id="ID_PROFICIENCY_SKILL_PERSUASION" />
+		</rules>
+	</element>
+
+	<!-- Collector's Eye -->
+
+	<element name="Collector’s Eye" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_COLLECTORS_EYE">
+		<description>
+			<p>Your hunger for the exotic and the rare has sharpened your eye. You have advantage on Intelligence (Investigation) checks to appraise rare or exotic objects.</p>
+		</description>
+		<sheet>
+			<description>You have advantage on Intelligence (Investigation) checks to appraise rare or exotic objects.</description>
+		</sheet>
+	</element>
+
+	<!-- Unveiled Form -->
+
+	<element name="Unveiled Form" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_UNVEILED_FORM">
+		<description>
+			<p>When you lose control of your emotions, your appearance changes. Your mask moves as if it were part of your face, your eyes darken and tiny white dots appear where your pupils should be, and a black, smoke-like substance spreads from your body and mouth. This is the true form of your soul and body.</p>
+			<p class="indent">As a bonus action, you can unveil this form for 1 minute. While it lasts, you have advantage on Charisma (Intimidation) checks. Once you use this trait, you cannot use it again until you finish a long rest.</p>
+		</description>
+		<sheet action="Bonus Action" usage="1/Long Rest">
+			<description>You unveil your true, smoke-like form for 1 minute. While it lasts, you have advantage on Charisma (Intimidation) checks.</description>
+		</sheet>
+	</element>
+
+	<!-- Variants -->
+
+	<element name="Shizarai Variant" type="Grants" source="Vindavia RPG" id="ID_MS_VRPG_GRANTS_SHIZARAI_VARIANT">
+		<description>
+			<p>Marker used by Shizarai variants to replace the standard ability score increase.</p>
+		</description>
+		<sheet display="false" />
+		<compendium display="false" />
+	</element>
+
+	<element name="Shizarai Replaces Silver Tongue" type="Grants" source="Vindavia RPG" id="ID_MS_VRPG_GRANTS_SHIZARAI_REPLACES_SILVER_TONGUE">
+		<description>
+			<p>Marker used by Shizarai variants that replace the Silver Tongue trait.</p>
+		</description>
+		<sheet display="false" />
+		<compendium display="false" />
+	</element>
+
+	<element name="Shizarai Replaces Collector’s Eye" type="Grants" source="Vindavia RPG" id="ID_MS_VRPG_GRANTS_SHIZARAI_REPLACES_COLLECTORS_EYE">
+		<description>
+			<p>Marker used by Shizarai variants that replace the Collector’s Eye trait.</p>
+		</description>
+		<sheet display="false" />
+		<compendium display="false" />
+	</element>
+
+	<!-- Material Desires -->
+
+	<element name="Collector" type="Race Variant" source="Vindavia RPG" id="ID_MS_VRPG_RACE_VARIANT_SHIZARAI_COLLECTOR">
+		<supports>Shizarai</supports>
+		<description>
+			<p>Collectors hunger for rare and finely made objects. They study every piece they own, and they know its history better than its maker did.</p>
+			<p>
+			<span class="feature">Ability Score Increase.</span>Your Intelligence score increases by 2 and your Charisma score increases by 1. This replaces the standard Shizarai ability score increase.
+			<br />
+			<span class="feature">Mask.</span>Your mask is gilded, with fine filigree that resembles the glass cases of a museum.
+			<br />
+			<span class="feature">Curator’s Instinct.</span>You gain proficiency in the Investigation skill. When you spend 1 minute handling a nonmagical object, you learn what it is made of, its approximate age and origin, and its fair value. You also learn whether the object is magical, though not what its properties are. This replaces the Collector’s Eye trait.
+			</p>
+		</description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_VARIANT" />
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_REPLACES_COLLECTORS_EYE" />
+			<stat name="intelligence" value="2" />
+			<stat name="charisma" value="1" />
+			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_COLLECTOR" />
+		</rules>
+	</element>
+
+	<element name="Curator’s Instinct" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_COLLECTOR">
+		<description>
+			<p>You gain proficiency in the Investigation skill. When you spend 1 minute handling a nonmagical object, you learn what it is made of, its approximate age and origin, and its fair value. You also learn whether the object is magical, though not what its properties are.</p>
+		</description>
+		<sheet>
+			<description>You are proficient in Investigation. After 1 minute handling an object, you learn its materials, approximate age, origin, fair value, and whether it is magical.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules>
+			<grant type="Proficiency" id="ID_PROFICIENCY_SKILL_INVESTIGATION" />
+		</rules>
+	</element>
+
+	<element name="Trader" type="Race Variant" source="Vindavia RPG" id="ID_MS_VRPG_RACE_VARIANT_SHIZARAI_TRADER">
+		<supports>Shizarai</supports>
+		<description>
+			<p>Traders want wealth, and they want it through fair deals. They give back the full value of whatever they take, and they expect the same.</p>
+			<p>
+			<span class="feature">Ability Score Increase.</span>Your Charisma score increases by 2 and your Intelligence score increases by 1. This replaces the standard Shizarai ability score increase.
+			<br />
+			<span class="feature">Mask.</span>Your mask is smooth and round like a polished coin, and a thin ring of etched marks circles its edge.
+			<br />
+			<span class="feature">Fair Exchange.</span>You gain proficiency in the Insight skill. You have advantage on Charisma (Persuasion) checks made to haggle, barter, or close a trade in which you offer something of equal value. This replaces the Collector’s Eye trait.
+			</p>
+		</description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_VARIANT" />
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_REPLACES_COLLECTORS_EYE" />
+			<stat name="charisma" value="2" />
+			<stat name="intelligence" value="1" />
+			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_TRADER" />
+		</rules>
+	</element>
+
+	<element name="Fair Exchange" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_TRADER">
+		<description>
+			<p>You gain proficiency in the Insight skill. You have advantage on Charisma (Persuasion) checks made to haggle, barter, or close a trade in which you offer something of equal value.</p>
+		</description>
+		<sheet>
+			<description>You are proficient in Insight. You have advantage on Charisma (Persuasion) checks to haggle, barter, or close a trade where you offer something of equal value.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules>
+			<grant type="Proficiency" id="ID_PROFICIENCY_SKILL_INSIGHT" />
+		</rules>
+	</element>
+
+	<element name="Arms Hoarder" type="Race Variant" source="Vindavia RPG" id="ID_MS_VRPG_RACE_VARIANT_SHIZARAI_ARMS_HOARDER">
+		<supports>Shizarai</supports>
+		<description>
+			<p>Arms Hoarders hunger for weapons and armor of every land. Their collections are always close at hand, and they use what they collect.</p>
+			<p>
+			<span class="feature">Ability Score Increase.</span>Your Strength score increases by 2 and your Charisma score increases by 1. This replaces the standard Shizarai ability score increase.
+			<br />
+			<span class="feature">Mask.</span>Your mask is dull gray and covered in thin scratches, like the face of an old shield.
+			<br />
+			<span class="feature">Hoarded Arsenal.</span>You gain proficiency with light armor and with one of the following weapons of your choice: longsword, rapier, scimitar, or shortsword. This replaces the Collector’s Eye trait.
+			</p>
+		</description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_VARIANT" />
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_REPLACES_COLLECTORS_EYE" />
+			<stat name="strength" value="2" />
+			<stat name="charisma" value="1" />
+			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_ARMS_HOARDER" />
+		</rules>
+	</element>
+
+	<element name="Hoarded Arsenal" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_ARMS_HOARDER">
+		<description>
+			<p>You gain proficiency with light armor and with one of the following weapons of your choice: longsword, rapier, scimitar, or shortsword.</p>
+		</description>
+		<sheet>
+			<description>You are proficient with light armor and one weapon of your choice: longsword, rapier, scimitar, or shortsword.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules>
+			<grant type="Proficiency" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_LIGHT_ARMOR" />
+			<select type="Proficiency" name="Weapon Proficiency (Hoarded Arsenal)" supports="ID_PROFICIENCY_WEAPON_PROFICIENCY_LONGSWORD|ID_PROFICIENCY_WEAPON_PROFICIENCY_RAPIER|ID_PROFICIENCY_WEAPON_PROFICIENCY_SCIMITAR|ID_PROFICIENCY_WEAPON_PROFICIENCY_SHORTSWORD" />
+		</rules>
+	</element>
+
+	<element name="Rare Hunter" type="Race Variant" source="Vindavia RPG" id="ID_MS_VRPG_RACE_VARIANT_SHIZARAI_RARE_HUNTER">
+		<supports>Shizarai</supports>
+		<description>
+			<p>Rare Hunters chase exotic creatures and the materials they carry. They take trophies, but only from what is worth taking.</p>
+			<p>
+			<span class="feature">Ability Score Increase.</span>Your Dexterity score increases by 2 and your Wisdom score increases by 1. This replaces the standard Shizarai ability score increase.
+			<br />
+			<span class="feature">Mask.</span>Your mask is ivory-colored with ridges like horn, and a pair of small spurs curls from its brow.
+			<br />
+			<span class="feature">Trophy Hunter.</span>You gain proficiency in the Survival skill. You have advantage on Wisdom (Survival) checks made to track rare creatures and monstrosities. This replaces the Silver Tongue trait.
+			</p>
+		</description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_VARIANT" />
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_REPLACES_SILVER_TONGUE" />
+			<stat name="dexterity" value="2" />
+			<stat name="wisdom" value="1" />
+			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_RARE_HUNTER" />
+		</rules>
+	</element>
+
+	<element name="Trophy Hunter" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_RARE_HUNTER">
+		<description>
+			<p>You gain proficiency in the Survival skill. You have advantage on Wisdom (Survival) checks made to track rare creatures and monstrosities.</p>
+		</description>
+		<sheet>
+			<description>You are proficient in Survival. You have advantage on Wisdom (Survival) checks to track rare creatures and monstrosities.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules>
+			<grant type="Proficiency" id="ID_PROFICIENCY_SKILL_SURVIVAL" />
+		</rules>
+	</element>
+
+	<!-- Spiritual Desires -->
+
+	<element name="Memory Eater" type="Race Variant" source="Vindavia RPG" id="ID_MS_VRPG_RACE_VARIANT_SHIZARAI_MEMORY_EATER">
+		<supports>Shizarai</supports>
+		<description>
+			<p>Memory Eaters feed on what others have lived. They give back an equal measure in stories, comfort, or favors, and they never take more than they can repay.</p>
+			<p>
+			<span class="feature">Ability Score Increase.</span>Your Wisdom score increases by 2 and your Charisma score increases by 1. This replaces the standard Shizarai ability score increase.
+			<br />
+			<span class="feature">Mask.</span>Your mask is smooth and blank with faint ripples across it, like water that was just disturbed.
+			<br />
+			<span class="feature">Memory Taste.</span>As an action, you can touch a willing or incapacitated creature and read one surface memory from the last hour. You see and hear it as the creature did. Once you use this trait, you cannot use it again until you finish a long rest. This replaces the Silver Tongue trait.
+			</p>
+		</description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_VARIANT" />
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_REPLACES_SILVER_TONGUE" />
+			<stat name="wisdom" value="2" />
+			<stat name="charisma" value="1" />
+			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_MEMORY_EATER" />
+		</rules>
+	</element>
+
+	<element name="Memory Taste" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_MEMORY_EATER">
+		<description>
+			<p>As an action, you can touch a willing or incapacitated creature and read one surface memory from the last hour. You see and hear it as the creature did. Once you use this trait, you cannot use it again until you finish a long rest.</p>
+		</description>
+		<sheet action="Action" usage="1/Long Rest">
+			<description>You touch a willing or incapacitated creature and read one surface memory from the last hour, as the creature saw and heard it.</description>
+		</sheet>
+		<compendium display="false" />
+	</element>
+
+	<element name="Soul Eater" type="Race Variant" source="Vindavia RPG" id="ID_MS_VRPG_RACE_VARIANT_SHIZARAI_SOUL_EATER">
+		<supports>Shizarai</supports>
+		<description>
+			<p>Soul Eaters feed on the final breath of the dying. Death does not trouble them, and the voices they take rarely leave them in peace.</p>
+			<p>
+			<span class="feature">Ability Score Increase.</span>Your Constitution score increases by 2 and your Charisma score increases by 1. This replaces the standard Shizarai ability score increase.
+			<br />
+			<span class="feature">Mask.</span>Your mask is pale bone with hollow eye sockets, and a faint murmur seems to rise from behind it.
+			<br />
+			<span class="feature">Soul Siphon.</span>When a hostile creature dies within 30 feet of you, you gain temporary hit points equal to your proficiency bonus plus your Charisma modifier (minimum 1). You can gain these temporary hit points only once per turn. This replaces the Collector’s Eye trait.
+			</p>
+		</description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_VARIANT" />
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_REPLACES_COLLECTORS_EYE" />
+			<stat name="constitution" value="2" />
+			<stat name="charisma" value="1" />
+			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_SOUL_EATER" />
+		</rules>
+	</element>
+
+	<element name="Soul Siphon" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_SOUL_EATER">
+		<description>
+			<p>When a hostile creature dies within 30 feet of you, you gain temporary hit points equal to your proficiency bonus plus your Charisma modifier (minimum 1). You can gain these temporary hit points only once per turn.</p>
+		</description>
+		<sheet>
+			<description>When a hostile creature dies within 30 feet of you, you gain temporary hit points equal to your proficiency bonus plus your Charisma modifier (minimum 1). Once per turn.</description>
+		</sheet>
+		<compendium display="false" />
+	</element>
+
+	<element name="Magic Eater" type="Race Variant" source="Vindavia RPG" id="ID_MS_VRPG_RACE_VARIANT_SHIZARAI_MAGIC_EATER">
+		<supports>Shizarai</supports>
+		<description>
+			<p>Magic Eaters feed on raw magical energy. Wizards and spellcasters learn to be wary of them, as a spell aimed at one of them may simply vanish.</p>
+			<p>
+			<span class="feature">Ability Score Increase.</span>Your Intelligence score increases by 2 and your Constitution score increases by 1. This replaces the standard Shizarai ability score increase.
+			<br />
+			<span class="feature">Mask.</span>Your mask is dark violet, and faint glowing runes drift across its surface whenever magic is near.
+			<br />
+			<span class="feature">Spell Siphon.</span>When you succeed on a saving throw against a spell, you can use your reaction to absorb part of it and gain temporary hit points equal to your proficiency bonus plus the level of the spell (cantrips count as level 0). You can use this trait a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest. This replaces the Collector’s Eye trait.
+			</p>
+		</description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_VARIANT" />
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_REPLACES_COLLECTORS_EYE" />
+			<stat name="intelligence" value="2" />
+			<stat name="constitution" value="1" />
+			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_MAGIC_EATER" />
+		</rules>
+	</element>
+
+	<element name="Spell Siphon" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_MAGIC_EATER">
+		<description>
+			<p>When you succeed on a saving throw against a spell, you can use your reaction to absorb part of it and gain temporary hit points equal to your proficiency bonus plus the level of the spell (cantrips count as level 0). You can use this trait a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.</p>
+		</description>
+		<sheet action="Reaction" usage="{{proficiency}}/Long Rest">
+			<description>When you succeed on a saving throw against a spell, you gain temporary hit points equal to your proficiency bonus plus the spell’s level (cantrips count as 0).</description>
+		</sheet>
+		<compendium display="false" />
+	</element>
+
+	<element name="Glory Seeker" type="Race Variant" source="Vindavia RPG" id="ID_MS_VRPG_RACE_VARIANT_SHIZARAI_GLORY_SEEKER">
+		<supports>Shizarai</supports>
+		<description>
+			<p>Glory Seekers feed on admiration. Applause, awe, and fame all sustain them, and they will stage a spectacle just to be seen.</p>
+			<p>
+			<span class="feature">Ability Score Increase.</span>Your Charisma score increases by 2 and your Constitution score increases by 1. This replaces the standard Shizarai ability score increase.
+			<br />
+			<span class="feature">Mask.</span>Your mask is brightly painted and expressive, and its look shifts to match whoever is watching.
+			<br />
+			<span class="feature">Spotlight.</span>You gain proficiency in the Performance skill. You have advantage on Charisma (Performance) checks made to captivate an audience of three or more creatures. This replaces the Collector’s Eye trait.
+			</p>
+		</description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_VARIANT" />
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_REPLACES_COLLECTORS_EYE" />
+			<stat name="charisma" value="2" />
+			<stat name="constitution" value="1" />
+			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_GLORY_SEEKER" />
+		</rules>
+	</element>
+
+	<element name="Spotlight" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_GLORY_SEEKER">
+		<description>
+			<p>You gain proficiency in the Performance skill. You have advantage on Charisma (Performance) checks made to captivate an audience of three or more creatures.</p>
+		</description>
+		<sheet>
+			<description>You are proficient in Performance. You have advantage on Charisma (Performance) checks to captivate an audience of three or more creatures.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules>
+			<grant type="Proficiency" id="ID_PROFICIENCY_SKILL_PERFORMANCE" />
+		</rules>
+	</element>
+
+	<element name="Lore Seeker" type="Race Variant" source="Vindavia RPG" id="ID_MS_VRPG_RACE_VARIANT_SHIZARAI_LORE_SEEKER">
+		<supports>Shizarai</supports>
+		<description>
+			<p>Lore Seekers hunger for forbidden and forgotten knowledge. They collect secrets the way others collect gold, and they trade them just as carefully.</p>
+			<p>
+			<span class="feature">Ability Score Increase.</span>Your Intelligence score increases by 2 and your Wisdom score increases by 1. This replaces the standard Shizarai ability score increase.
+			<br />
+			<span class="feature">Mask.</span>Your mask is covered in tiny engraved script, and the symbols sometimes rearrange themselves when you are not looking.
+			<br />
+			<span class="feature">Forbidden Curiosity.</span>You gain proficiency in the Arcana skill, and you learn one additional language of your choice. This replaces the Collector’s Eye trait.
+			</p>
+		</description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_VARIANT" />
+			<grant type="Grants" id="ID_MS_VRPG_GRANTS_SHIZARAI_REPLACES_COLLECTORS_EYE" />
+			<stat name="intelligence" value="2" />
+			<stat name="wisdom" value="1" />
+			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_LORE_SEEKER" />
+		</rules>
+	</element>
+
+	<element name="Forbidden Curiosity" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_LORE_SEEKER">
+		<description>
+			<p>You gain proficiency in the Arcana skill, and you learn one additional language of your choice.</p>
+		</description>
+		<sheet>
+			<description>You are proficient in Arcana and know one additional language of your choice.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules>
+			<grant type="Proficiency" id="ID_PROFICIENCY_SKILL_ARCANA" />
+			<select type="Language" name="Language (Forbidden Curiosity)" supports="Standard||Exotic" />
+		</rules>
+	</element>
+
+	<!-- Optional Trait -->
+
+	<element name="Insatiable Desire" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHIZARAI_INSATIABLE_DESIRE">
+		<supports>Shizarai Optional</supports>
+		<description>
+			<p>Your hunger for the rare and the exotic can overwhelm you. When you first see a rare or exotic object you want badly (the DM decides what qualifies), you must succeed on a DC 12 Wisdom saving throw or become fixated on it for 1 hour or until you obtain it, whichever comes first. While fixated, you will not leave it behind willingly, and you pay a fair price for it if you can. If you fail the saving throw, your mask shifts and your eyes darken, and the DM can award you inspiration. While fixated, you have advantage on ability checks made to obtain the object.</p>
+		</description>
+		<sheet>
+			<description>When you first see a rare or exotic object you want badly, make a DC 12 Wisdom saving throw or become fixated on it for 1 hour or until you obtain it. While fixated, you have advantage on ability checks made to obtain it, and the DM can award you inspiration if you failed the save.</description>
+		</sheet>
+	</element>
+</elements>

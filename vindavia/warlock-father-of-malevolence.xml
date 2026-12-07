@@ -176,8 +176,8 @@
 
     <element name="Eldritch Cruelty" type="Class Feature" source="Vindavia RPG" id="ID_MS_VRPG_CLASS_FEATURE_MALEVOLENCE_ELDRITCH_INVOCATIONS_ELDRITCH_CRUELTY">
         <supports>Eldritch Invocation</supports>
-        <requirements>ID_MS_VRPG_ARCHETYPE_WARLOCK_FATHER_OF_MALEVOLENCE</requirements>
-        <prerequisite>Father of Malevolence patron</prerequisite>
+        <requirements>ID_MS_VRPG_ARCHETYPE_WARLOCK_FATHER_OF_MALEVOLENCE, ID_PHB_SPELL_ELDRITCH_BLAST</requirements>
+        <prerequisite>Father of Malevolence patron, Eldritch Blast Cantrip</prerequisite>
         <description>
             <p>Your Eldritch Blast damage same as your chosen Cruelty type.</p>
         </description>

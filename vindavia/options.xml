@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<elements>
+	<info>
+		<name>Vindavia Options</name>
+		<update version="0.1.4">
+			<file name="options.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/options.xml" />
+		</update>
+	</info>
+
+    <element name="Vindavia Homeland" type="Option" source="Vindavia RPG" id="ID_MS_VRPG_VINDAVIA_HOMELAND_OPTION">
+        <description>
+            <p>This option lets you choose extra language from Vindavia.</p>
+        </description>
+        <setters>
+            <set name="short">This option lets you choose extra language from Vindavia.</set>
+        </setters>
+        <rules>
+	        <select type="Language" name="Language (Vindavia)" supports="Vindavia Languages"/>
+        </rules>
+    </element>
+
+    <element name="Level 1 Feat" type="Option" source="Vindavia RPG" id="ID_MS_VRPG_OPTION_LEVEL_1_FEAT">
+		<description>
+			<p>You may select an additional Feat at level 1.</p>
+		</description>
+		<setters>
+			<set name="short">You may select an additional Feat at level 1.</set>
+		</setters>
+		 <rules>
+			<select type="Feat" name="Feat (Level 1)" />
+		</rules>
+	</element>
+
+	<element name="Feat Every 4 Level" type="Option" source="Vindavia RPG" id="ID_MS_VRPG_OPTION_FEAT_EVERY_LEVEL">
+		<description>
+			<p>You may select an additional Feat at every 4 level.</p>
+		</description>
+		<setters>
+			<set name="short">You may select an additional Feat at every 4 level.</set>
+		</setters>
+		 <rules>
+			<select type="Feat" name="Feat (Level 4)" level="4"/>
+			<select type="Feat" name="Feat (Level 8)" level="8"/>
+			<select type="Feat" name="Feat (Level 12)" level="12"/>
+			<select type="Feat" name="Feat (Level 16)" level="16"/>
+			<select type="Feat" name="Feat (Level 20)" level="20"/>
+
+		</rules>
+	</element>  
+
+</elements>

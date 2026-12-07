@@ -2,7 +2,7 @@
 <elements>
 	<info>
 		<name>Dragonborn</name>
-		<update version="0.1.2">
+		<update version="0.1.3">
 			<file name="race-dragonborn.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/race-dragonborn.xml" />
 		</update>
 	</info>
@@ -43,6 +43,10 @@
 			<span class="feature">Speed.</span>Your base walking speed is 30 feet.
 			<br />
 			<span class="feature">Draconic Ancestry.</span>You have Draconic Ancestry. Choose one type of dragon from the Draconic Ancestry table. Your breath weapon and damage resistance are determined by the dragon type, as shown in the table.
+			<br />
+			<span class="feature">Rage of a Dragon.</span>If you are a barbarian. While you are raging you have +2 AC and halve damage 2 times if its same with your Breath Weapon Damage type. At 10th level you have immunity to your Breath Weapon Damage type.
+			<br />
+			<span class="feature">Dragon Roar.</span>Dragonborn can unleash a terrifying roar reminiscent of their draconic ancestors, striking fear into the hearts of those who fear dragons. As an action, hostile creatures of your choice within 120 feet of you makes a Charisma saving throw or be frightened until end of their next turn. Creatures that cannot see you have disadvantage on their saving throws. You can use this feature a number of times equal to half your proficiency bonus (rounded up), regaining all expended uses when you finish a long rest.
 			<table>
 				<thead>
 					<tr><td>Dragon</td><td>Damage Type</td></tr>
@@ -72,9 +76,9 @@
 		<setters>
 			<set name="names" type="male">Arjhan, Balasar, Bharash, Donaar, Ghesh, Heskan, Kriv, Medrash, Mehen, Nadarr, Pandjed, Patrin, Rhogar, Shamash, Shedinn, Tarhun, Torinn</set>
 			<set name="names" type="female">Akra, Biri, Daar, Farideh, Harann, Flavilar, Jheri, Kava, Korinn, Mishann, Nala, Perra, Raiann, Sora, Surina, Thava, Uadjit</set>
-			<set name="names" type="childhood">Climber, Earbender, Leaper, Pious, Shieldbiter, Zealous</set>
-			<set name="names" type="clan">Clethtinthiallor, Daardendrian, Delmirev, Drachedandion, Fenkenkabradon, Kepeshkmolik, Kerrhylon, Kimbatuul, Linxakasendalor, Myastan, Nemmonis, Norixius, Ophinshtalajiir, Prexijandilin, Shestendeliath, Turnuroth, Verthisathurgiesh, Yarjerit</set>
-			<set name="names-format">{{name}} {{clan}}</set>
+	   <!-- <set name="names" type="childhood">Climber, Earbender, Leaper, Pious, Shieldbiter, Zealous</set> -->
+	   <!-- <set name="names" type="clan">Clethtinthiallor, Daardendrian, Delmirev, Drachedandion, Fenkenkabradon, Kepeshkmolik, Kerrhylon, Kimbatuul, Linxakasendalor, Myastan, Nemmonis, Norixius, Ophinshtalajiir, Prexijandilin, Shestendeliath, Turnuroth, Verthisathurgiesh, Yarjerit</set> -->
+	   <!-- <set name="names-format">{{name}} {{clan}}</set> -->
 			<set name="height" modifier="2d8">5'6"</set>
 			<set name="weight" modifier="2d6">175 lb.</set>
 		</setters>
@@ -89,6 +93,8 @@
 			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_DRAGONBORN_BREATH_WEAPON" />
 			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_DRAGONBORN_DAMAGE_RESISTANCE" />
 			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_DRACONIC_SPECIALITY" />
+			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_RAGE_OF_A_DRAGON" requirements="ID_WOTC_PHB_CLASS_BARBARIAN"/>
+			<grant type="Racial Trait" id="ID_MS_VRPG_RACIAL_TRAIT_DRAGON_ROAR" level="5" />
 			<select type="Race Variant" name="Dragonborn Variant" supports="Dragonborn" optional="true" />
 		</rules>
 	</element>
@@ -151,66 +157,99 @@
 		<sheet alt="Breath Weapon" action="Attack" usage="{{proficiency}}/Long Rest">
 			<description>You exhale magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in the area must make a Dexterity saving throw against a DC {{breath weapon:dc}}. On a failed save, a creature takes {{breath weapon:dice count}}d10 Acid damage, or half as much damage on a successful one.</description>
 		</sheet>
+		<rules>
+		 <stat inline="true" name="breath weapon:type" value="Acid"/>
+		</rules>
 	</element>
 	<element name="Breath Weapon (Blue)" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_DRAGONBORN_BREATH_WEAPON_BLUE">
 		<compendium display="false" />
 		<sheet alt="Breath Weapon" action="Attack" usage="{{proficiency}}/Long Rest">
 			<description>You exhale magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in the area must make a Dexterity saving throw against a DC {{breath weapon:dc}}. On a failed save, a creature takes {{breath weapon:dice count}}d10 Lightning damage, or half as much damage on a successful one.</description>
 		</sheet>
+		<rules>
+		 <stat inline="true" name="breath weapon:type" value="Lightning"/>
+		</rules>
 	</element>
 	<element name="Breath Weapon (Brass)" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_DRAGONBORN_BREATH_WEAPON_BRASS">
 		<compendium display="false" />
 		<sheet alt="Breath Weapon" action="Attack" usage="{{proficiency}}/Long Rest">
 			<description>You exhale magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in the area must make a Dexterity saving throw against a DC {{breath weapon:dc}}. On a failed save, a creature takes {{breath weapon:dice count}}d10 Fire damage, or half as much damage on a successful one.</description>
 		</sheet>
+		<rules>
+		 <stat inline="true" name="breath weapon:type" value="Fire"/>
+		</rules>
 	</element>
 	<element name="Breath Weapon (Bronze)" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_DRAGONBORN_BREATH_WEAPON_BRONZE">
 		<compendium display="false" />
 		<sheet alt="Breath Weapon" action="Attack" usage="{{proficiency}}/Long Rest">
 			<description>You exhale magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in the area must make a Dexterity saving throw against a DC {{breath weapon:dc}}. On a failed save, a creature takes {{breath weapon:dice count}}d10 Lightning damage, or half as much damage on a successful one.</description>
 		</sheet>
+		<rules>
+		 <stat inline="true" name="breath weapon:type" value="Lightning"/>
+		</rules>
 	</element>
 	<element name="Breath Weapon (Copper)" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_DRAGONBORN_BREATH_WEAPON_COPPER">
 		<compendium display="false" />
 		<sheet alt="Breath Weapon" action="Attack" usage="{{proficiency}}/Long Rest">
 			<description>You exhale magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in the area must make a Dexterity saving throw against a DC {{breath weapon:dc}}. On a failed save, a creature takes {{breath weapon:dice count}}d10 Acid damage, or half as much damage on a successful one.</description>
 		</sheet>
+		<rules>
+		 <stat inline="true" name="breath weapon:type" value="Acid"/>
+		</rules>
 	</element>
 	<element name="Breath Weapon (Dark)" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_DRAGONBORN_BREATH_WEAPON_DARK">
 		<compendium display="false" />
 		<sheet alt="Breath Weapon" action="Attack" usage="{{proficiency}}/Long Rest">
 			<description>You exhale magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in the area must make a Dexterity saving throw against a DC {{breath weapon:dc}}. On a failed save, a creature takes {{breath weapon:dice count}}d10 Necrotic damage, or half as much damage on a successful one.</description>
 		</sheet>
+		<rules>
+		 <stat inline="true" name="breath weapon:type" value="Necrotic"/>
+		</rules>
 	</element>
 	<element name="Breath Weapon (Gold)" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_DRAGONBORN_BREATH_WEAPON_GOLD">
 		<compendium display="false" />
 		<sheet alt="Breath Weapon" action="Attack" usage="{{proficiency}}/Long Rest">
 			<description>You exhale magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in the area must make a Dexterity saving throw against a DC {{breath weapon:dc}}. On a failed save, a creature takes {{breath weapon:dice count}}d10 Fire damage, or half as much damage on a successful one.</description>
 		</sheet>
+		<rules>
+		 <stat inline="true" name="breath weapon:type" value="Fire"/>
+		</rules>
 	</element>
 	<element name="Breath Weapon (Green)" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_DRAGONBORN_BREATH_WEAPON_GREEN">
 		<compendium display="false" />
 		<sheet alt="Breath Weapon" action="Attack" usage="{{proficiency}}/Long Rest">
 			<description>You exhale magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in the area must make a Dexterity saving throw against a DC {{breath weapon:dc}}. On a failed save, a creature takes {{breath weapon:dice count}}d10 Poison damage, or half as much damage on a successful one.</description>
 		</sheet>
+		<rules>
+		 <stat inline="true" name="breath weapon:type" value="Poison"/>
+		</rules>
 	</element>
 	<element name="Breath Weapon (Red)" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_DRAGONBORN_BREATH_WEAPON_RED">
 		<compendium display="false" />
 		<sheet alt="Breath Weapon" action="Attack" usage="{{proficiency}}/Long Rest">
 			<description>You exhale magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in the area must make a Dexterity saving throw against a DC {{breath weapon:dc}}. On a failed save, a creature takes {{breath weapon:dice count}}d10 Fire damage, or half as much damage on a successful one.</description>
 		</sheet>
+		<rules>
+		 <stat inline="true" name="breath weapon:type" value="Fire"/>
+		</rules>
 	</element>
 	<element name="Breath Weapon (Silver)" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_DRAGONBORN_BREATH_WEAPON_SILVER">
 		<compendium display="false" />
 		<sheet alt="Breath Weapon" action="Attack" usage="{{proficiency}}/Long Rest">
 			<description>You exhale magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in the area must make a Dexterity saving throw against a DC {{breath weapon:dc}}. On a failed save, a creature takes {{breath weapon:dice count}}d10 Cold damage, or half as much damage on a successful one.</description>
 		</sheet>
+		<rules>
+		 <stat inline="true" name="breath weapon:type" value="Cold"/>
+		</rules>
 	</element>
 	<element name="Breath Weapon (White)" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_DRAGONBORN_BREATH_WEAPON_WHITE">
 		<compendium display="false" />
 		<sheet alt="Breath Weapon" action="Attack" usage="{{proficiency}}/Long Rest">
 			<description>You exhale magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in the area must make a Dexterity saving throw against a DC {{breath weapon:dc}}. On a failed save, a creature takes {{breath weapon:dice count}}d10 Cold damage, or half as much damage on a successful one.</description>
 		</sheet>
+		<rules>
+		 <stat inline="true" name="breath weapon:type" value="Cold"/>
+		</rules>
 	</element>
 
 
@@ -302,6 +341,31 @@
 		</sheet>
 		<rules>
 			<stat inline="true" name="draconic-speciality" value="Claws"/>
+		</rules>
+	</element>
+
+ <!-- Rage of a Dragon -->
+
+	<element name="Rage of a Dragon" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_RAGE_OF_A_DRAGON">
+		<description>While you are raging you have +2 AC and halve damage 2 times if its same with your Breath Weapon Damage type. At 10th level you have immunity to your Breath Weapon Damage type.</description>
+		<sheet>
+			<description>While you are raging you have +2 AC and halve {{breath weapon:type}} damage 2 times (8 becomes 2 damage).</description>
+			<description level="10">While you are raging you have +2 AC and Immunity to {{breath weapon:type}} damage.</description>
+		</sheet>
+	</element>
+
+ <!-- Dragon Roar -->
+
+	<element name="Dragon Roar" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_DRAGON_ROAR">
+		<description>Dragonborn can unleash a terrifying roar reminiscent of their draconic ancestors, striking fear into the hearts of those who fear dragons. As an action, you can make an Intimidation check against the Charisma saving throws of hostile creatures of your choice within 120 feet of you. Creatures that cannot see you have disadvantage on their saving throws. You can use this feature a number of times equal to half your proficiency bonus (rounded up), regaining all expended uses when you finish a long rest.</description>
+		<sheet action="Action">
+			<description usage="{{proficiency:half}} / Long Rest">You unleash a roar like a dragon's, attempting to frighten hostile creatures of your choice within 90 feet of you that fear dragons. Each target makes a DC {{dragon roar:dc}} Charisma saving throw. A creature that cannot see you has disadvantage on this saving throw. They frightened until end of their next turn.</description>
+			<description usage="{{proficiency:half}} / Long Rest" level="10">You unleash a mighty dragon's roar, attempting to frighten hostile creatures of your choice within 180 feet of you. Each target makes a DC {{dragon roar:dc}} Charisma saving throw. A creature that cannot see you has disadvantage on this saving throw. They frightened until end of their next turn.</description>
+		</sheet>
+		<rules>
+			<stat name="dragon roar:dc" value="8" />
+			<stat name="dragon roar:dc" value="proficiency" />
+			<stat name="dragon roar:dc" value="charisma:modifier" />
 		</rules>
 	</element>
 

@@ -4,7 +4,7 @@
 		<name>Vindavia RPG</name>
         	<description>Fantasy world of MordecaiSir</description>
 		<author url="https://github.com/MordecaiSir">MordecaiSir</author>
-		<update version="1.1.13">
+		<update version="1.1.16">
 			<file name="vindavia.index" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia.index" />
 		</update>
 	</info>
@@ -32,6 +32,10 @@
 		<file name="warlock-sovereign-of-secrets.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/warlock-sovereign-of-secrets.xml"/>
 		<file name="warlock-father-of-malevolence.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/warlock-father-of-malevolence.xml"/>
 		<file name="warlock-all-knowing.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/warlock-all-knowing.xml"/>
+		<file name="wizard-hemomancy.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/wizard-hemomancy.xml"/>
+
+	 <!-- Spells -->
+	 <file name="vindavia-spells.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/vindavia-spells.xml"/>
 
 	 <!-- Backgrounds -->
 
@@ -49,6 +53,7 @@
 
 	    <file name="race-dragonborn.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/race-dragonborn.xml"/>
 		<file name="race-custom-lineage.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/race-custom-lineage.xml"/>
+		<file name="race-shizarai.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/race-shizarai.xml"/>
 
 	 <!-- Languages -->
 
@@ -60,7 +65,7 @@
 
 	 <!-- Options -->
 
-		<file name="option-extra-language.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/option-extra-language.xml"/>
+		<file name="options.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/options.xml"/>
 
 	 <!-- TEST SUBCLASS -->
 

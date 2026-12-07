@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<elements>
+  <info>
+    <name>Spells</name>
+    <update version="0.0.1">
+      <file name="vindavia-spells.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/vindavia-spells.xml"/>
+    </update>
+  </info>
+
+  <element name="Blood Rose" type="Spell" source="Vindavia RPG" id="ID_MS_VRPG_SPELL_BLOOD_ROSE">
+    <supports>Sorcerer, Wizard, Warlock</supports>
+    <description>
+      <p>Lorem Ipsum.</p>
+      <p class="indent">This spell’s damage increases by 1d6 when you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6).</p>
+    </description>
+    <setters>
+      <set name="keywords">hemomancy</set>
+      <set name="level">7</set>
+      <set name="school">Hemomancy</set>
+      <set name="time">1 action</set>
+      <set name="duration">Instantaneous</set>
+      <set name="range">90 feet</set>
+      <set name="hasVerbalComponent">true</set>
+      <set name="hasSomaticComponent">true</set>
+      <set name="hasMaterialComponent">true</set>
+      <set name="materialComponent" />
+      <set name="isConcentration">false</set>
+      <set name="isRitual">false</set>
+    </setters>
+  </element>
+</elements>

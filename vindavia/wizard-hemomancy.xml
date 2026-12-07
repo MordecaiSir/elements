@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<elements>
+	<info>
+		<name>Wizard, School of Hemomancy</name>
+		<update version="0.1.0">
+			<file name="wizard-hemomancy.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/wizard-hemomancy.xml" />
+		</update>
+	</info>
+
+	<element name="School of Hemomancy" type="Archetype" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_SCHOOL_OF_HEMOMANCY">
+		<supports>Arcane Tradition</supports>
+		<description>
+			<p>Wizards of the School of Hemomancy study blood magic, paying for their spells with their own life force and learning to turn blood into a weapon, a shield, or a bond.</p>
+			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOOD_ADEPT" />
+			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_HEMOMANCY_SAVANT" />
+			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_SANGUINE_RECOVERY" />
+			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOOD_PATH" />
+		</description>
+		<sheet display="false">
+			<description>The School of Hemomancy studies blood magic, paying for spells with the wizard's own life force.</description>
+		</sheet>
+		<rules>
+			<grant type="Archetype Feature" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOOD_ADEPT" level="2" />
+			<grant type="Archetype Feature" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_HEMOMANCY_SAVANT" level="2" />
+			<grant type="Archetype Feature" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_SANGUINE_RECOVERY" level="2" />
+			<grant type="Archetype Feature" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOOD_PATH" level="2" />
+		</rules>
+	</element>
+
+  <!-- 2nd Level -->
+
+	<element name="Blood Adept" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOOD_ADEPT">
+		<description>
+			<p>When you cast a spell from Hemomancy school, you pay the Blood Price at half: the paid price is half the chosen price (rounded up, minimum 1). You have aptitude for Hemomancy, and the "Without the School" restrictions (price cap and Constitution saving throw) don't apply to you.</p>
+		</description>
+		<sheet>
+			<description>Hemomancy spells cost half the chosen Blood Price (rounded up, minimum 1). You have aptitude for Hemomancy, and the "Without the School" restrictions don't apply to you.</description>
+		</sheet>
+	</element>
+
+	<element name="Hemomancy Savant" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_HEMOMANCY_SAVANT">
+		<description>
+			<p>Choose two Hemomancy spells of a level you can cast and add them to your spellbook for free. The gold and time you spend to copy Hemomancy spells into your spellbook is halved. Hemomancy spells count as wizard spells for you.</p>
+		</description>
+		<sheet>
+			<description>Add two Hemomancy spells you can cast to your spellbook for free. Copying Hemomancy spells costs half the gold and time. They count as wizard spells for you.</description>
+		</sheet>
+	</element>
+
+	<element name="Sanguine Recovery" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_SANGUINE_RECOVERY">
+		<description>
+			<p>As a bonus action, you can expend one Hit Die, roll it, and regain hit points equal to the roll plus your Constitution modifier. You can use this feature a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest.</p>
+		</description>
+		<sheet usage="Bonus Action / {{proficiency}}/Long Rest">
+			<description>Expend one Hit Die, roll it, and regain hit points equal to the roll + your Constitution modifier.</description>
+		</sheet>
+	</element>
+
+	<element name="Blood Path" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOOD_PATH">
+		<description>
+			<p>Choose one of the following paths. Your choice determines the features you gain at 2nd, 6th, 10th, and 14th level.</p>
+		</description>
+		<sheet display="false" />
+		<rules>
+			<select type="Archetype Feature" name="Blood Path" supports="Blood Path" />
+		</rules>
+	</element>
+
+  <!-- Bloodletter Path -->
+
+	<element name="Bloodletter" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOODLETTER">
+		<supports>Blood Path</supports>
+		<description>
+			<p>You follow the offensive Blood Path. You gain the Bloodletter features at 2nd, 6th, 10th, and 14th level.</p>
+			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_CRIMSON_FERVOR" />
+			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_SANGUINE_DICE" />
+			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_OVERDRAW" />
+			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOOD_TITHE" />
+		</description>
+		<sheet>
+			<description>Blood Path: Bloodletter (offensive).</description>
+		</sheet>
+		<rules>
+			<grant type="Archetype Feature" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_CRIMSON_FERVOR" level="2" />
+			<grant type="Archetype Feature" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_SANGUINE_DICE" level="6" />
+			<grant type="Archetype Feature" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_OVERDRAW" level="10" />
+			<grant type="Archetype Feature" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOOD_TITHE" level="14" />
+		</rules>
+	</element>
+
+	<element name="Crimson Fervor" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_CRIMSON_FERVOR">
+		<description>
+			<p>At 2nd Level once per turn, when you hit a creature with a Hemomancy spell while you are bloodied, add your proficiency bonus to the damage.</p>
+		</description>
+		<sheet usage="1 / Turn">
+			<description>When you hit with a Hemomancy spell while bloodied, add {{proficiency}} to the damage.</description>
+		</sheet>
+	</element>
+
+	<element name="Sanguine Dice" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_SANGUINE_DICE">
+		<description>
+			<p>At 6th Level once per turn, when you roll damage for a Hemomancy spell, you can reroll a number of the damage dice equal to your Intelligence modifier (minimum 1). You must use the new rolls.</p>
+		</description>
+		<sheet usage="1 / Turn">
+			<description>Once per turn, when you roll damage for a Hemomancy spell, reroll a number of the damage dice equal to your {{intelligence:modifier}} and use the new rolls.</description>
+		</sheet>
+	</element>
+
+	<element name="Overdraw" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_OVERDRAW">
+		<description>
+			<p>At 10th Level when you cast a Hemomancy spell, you can double the maximum Blood Price you may choose for it. The paid price is calculated normally (including the halving from Blood Adept). Once you use this feature, you can't use it again until you finish a short or long rest.</p>
+		</description>
+		<sheet usage="1 / Short Rest">
+			<description>When you cast a Hemomancy spell, you can double the maximum Blood Price you may choose. The paid price is calculated normally (including the halving from Blood Adept).</description>
+		</sheet>
+	</element>
+
+	<element name="Blood Tithe" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOOD_TITHE">
+		<description>
+			<p>At 14th Level when you cast a Hemomancy spell of 1st level or higher that would expend a spell slot, you can instead pay hit points equal to three times the spell's level (at the level you cast it). This price isn't halved and can't be reduced by any feature, and no spell slot is expended. If you can't pay it, you can't use this feature. Once you use it, you can't use it again until you finish a long rest; each additional use before then costs six times the spell's level.</p>
+		</description>
+		<sheet usage="1 / Long Rest">
+			<description>When you cast a Hemomancy spell of 1st level or higher that would expend a spell slot, you can pay hit points equal to 3 times the spell's level instead; no slot is expended. This price isn't halved or reduced by any feature. Each extra use before a long rest costs 6 times the spell's level.</description>
+		</sheet>
+	</element>
+
+  <!-- Bloodward Path -->
+
+	<element name="Bloodward" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOODWARD">
+		<supports>Blood Path</supports>
+		<description>
+			<p>You follow the defensive Blood Path. You gain the Bloodward features at 2nd, 6th, 10th, and 14th level.</p>
+			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_CLOT_ARMOR" />
+			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_SIPHON" />
+			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_PURIFIED_VEINS" />
+			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_CRIMSON_RESILIENCE" />
+		</description>
+		<sheet>
+			<description>Blood Path: Bloodward (defensive).</description>
+		</sheet>
+		<rules>
+			<grant type="Archetype Feature" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_CLOT_ARMOR" level="2" />
+			<grant type="Archetype Feature" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_SIPHON" level="6" />
+			<grant type="Archetype Feature" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_PURIFIED_VEINS" level="10" />
+			<grant type="Archetype Feature" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_CRIMSON_RESILIENCE" level="14" />
+		</rules>
+	</element>
+
+	<element name="Clot Armor" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_CLOT_ARMOR">
+		<description>
+			<p>At 2nd Level you are immune to Bleeding. While you are bloodied, you gain a +1 bonus to AC and have advantage on Constitution saving throws (including Concentration saving throws).</p>
+		</description>
+		<sheet>
+			<description>You are immune to Bleeding. While bloodied, you gain +1 AC and advantage on Constitution saving throws (including Concentration).</description>
+		</sheet>
+	</element>
+
+	<element name="Siphon" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_SIPHON">
+		<description>
+			<p>At 6th Level once per turn, when you deal damage to a creature that has blood with a Hemomancy spell, you regain hit points equal to half the price you paid for that spell (rounded up).</p>
+		</description>
+		<sheet usage="1 / Turn">
+			<description>Once per turn, when a Hemomancy spell damages a creature that has blood, you regain hit points equal to half the Blood Price you paid (rounded up).</description>
+		</sheet>
+	</element>
+
+	<element name="Purified Veins" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_PURIFIED_VEINS">
+		<description>
+			<p>At 10th Level you are immune to disease, you have resistance to poison damage, and you have advantage on saving throws against being poisoned. When you are subjected to a disease or poison effect that allows you to make a Constitution saving throw to take only half damage, you instead take no damage if you succeed on the saving throw, and only half damage if you fail.</p>
+		</description>
+		<sheet>
+			<description>You are immune to disease, resistant to poison damage, and have advantage on saves against being poisoned. When a disease or poison effect lets you make a Constitution save for half damage, you take no damage on a success and half on a failure.</description>
+		</sheet>
+	</element>
+
+	<element name="Crimson Resilience" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_CRIMSON_RESILIENCE">
+		<description>
+			<p>At 14th Level when damage would reduce you to 0 hit points and doesn't kill you outright, you can drop to 1 hit point instead, and you have resistance to all damage until the end of your next turn. You also regain one expended use of Sanguine Recovery. Once you use this feature, you can't use it again until you finish a long rest.</p>
+		</description>
+		<sheet usage="1/Long Rest">
+			<description>When damage would reduce you to 0 hit points without killing you outright, you drop to 1 hit point instead and have resistance to all damage until the end of your next turn. You also regain one use of Sanguine Recovery.</description>
+		</sheet>
+	</element>
+
+  <!-- Bloodbinder Path -->
+
+	<element name="Bloodbinder" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOODBINDER">
+		<supports>Blood Path</supports>
+		<description>
+			<p>You follow the utility Blood Path. You gain the Bloodbinder features at 2nd, 6th, 10th, and 14th level.</p>
+			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOOD_TASTE" />
+			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOOD_BOND" />
+			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_CARRIER_VEINS" />
+			<div element="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_CRIMSON_WEB" />
+		</description>
+		<sheet>
+			<description>Blood Path: Bloodbinder (utility).</description>
+		</sheet>
+		<rules>
+			<grant type="Archetype Feature" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOOD_TASTE" level="2" />
+			<grant type="Archetype Feature" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOOD_BOND" level="6" />
+			<grant type="Archetype Feature" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_CARRIER_VEINS" level="10" />
+			<grant type="Archetype Feature" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_CRIMSON_WEB" level="14" />
+		</rules>
+	</element>
+
+	<element name="Blood Taste" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOOD_TASTE">
+		<description>
+			<p>At 2nd Level by spending 1 minute focusing on a fresh sample of a creature's blood (taken within the last 24 hours from a willing, incapacitated, restrained, or dead creature), you learn the creature's type, whether it is bloodied, any poison or disease it carries, and any magical effects on it. For a number of days equal to your Intelligence modifier (minimum 1), you have advantage on Wisdom (Survival) checks to track that creature.</p>
+		</description>
+		<sheet>
+			<description>Spend 1 minute on a fresh blood sample (taken within 24 hours from a willing, incapacitated, restrained, or dead creature) to learn its type, whether it is bloodied, and any poison, disease, or magical effects on it. You have advantage on Wisdom (Survival) checks to track it for {{intelligence:modifier}} days.</description>
+		</sheet>
+	</element>
+
+	<element name="Blood Bond" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_BLOOD_BOND">
+		<description>
+			<p>At 6th Level when you use Blood Taste on a willing creature, you can make it Bonded to you. You can have a number of Bonded creatures equal to your Intelligence modifier (minimum 1). A bond ends when you finish a long rest or when the creature chooses to end it.</p>
+			<ul><li>As a bonus action, you can transfer hit points between yourself and a Bonded creature within 60 feet, up to twice your wizard level, in either direction. The transfer is neither damage nor healing, and it can't reduce either of you below 1 hit point or raise either above its hit point maximum.</li><li>Once per turn, you can pay all or part of the Blood Price of a Hemomancy spell with hit points from a willing Bonded creature within 60 feet. This can't reduce the creature below 1 hit point.</li></ul>
+		</description>
+		<sheet usage="Bonus Action / Long Rest">
+			<description>When you use Blood Taste on a willing creature, you can make it Bonded to you (up to {{intelligence:modifier}}; a bond ends on a long rest or when the creature chooses). 
+			Bonus action: transfer up to {{blood bond:transfer}} hit points between you and a Bonded creature within 60 feet. This isn't damage or healing, and neither of you can drop below 1 or exceed your maximum. 
+			Once per turn, you can pay all or part of a Hemomancy spell's Blood Price with hit points from a willing Bonded creature within 60 feet (it can't drop below 1).</description>
+		</sheet>
+		<rules>
+			<stat name="blood bond:transfer" value="level:wizard" />
+			<stat name="blood bond:transfer" value="level:wizard" />
+		</rules>
+	</element>
+
+	<element name="Carrier Veins" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_CARRIER_VEINS">
+		<description>
+			<p>At 10th Level when you are subjected to a poison or disease (or taste the blood of a creature carrying one), you can carry it in your blood instead of suffering from it. You can carry one effect at a time, and you suffer none of its effects while you do. You can end the effect harmlessly when you finish a long rest.</p>
+			<ul><li>Once per turn, when a Hemomancy spell you cast deals damage to a creature, you can have it make a Constitution saving throw (DC 8 + your proficiency bonus + your Intelligence modifier). On a failure, it is subjected to the effect you carry, and the effect ends in you.</li><li>Once per turn, when a Hemomancy spell you cast deals damage to a creature that has blood, that creature must also succeed on the same saving throw or become Bleeding.</li></ul>
+		</description>
+		<sheet>
+			<description>When subjected to a poison or disease (or when you taste blood carrying one), you can carry it in your blood instead of suffering from it (one at a time; you can end it harmlessly on a long rest). 
+			Once per turn, when a Hemomancy spell you cast damages a creature, you can have it make a DC{{carrier veins:dc}} Constitution save; on a failure it gains the effect you carry (it ends in you). 
+			Once per turn, if that creature has blood, it also gains Bleeding Condition on a failed save (1d4 damage start of each turn, at end of each turn creature makes a DC {{wizard:spellcasting:dc}} Constitution to end it).</description>
+		</sheet>
+		<rules>
+			<stat name="carrier veins:dc" value="8" />
+			<stat name="carrier veins:dc" value="proficiency" />
+			<stat name="carrier veins:dc" value="intelligence:modifier" />
+		</rules>
+	</element>
+
+	<element name="Crimson Web" type="Archetype Feature" source="Vindavia RPG" id="ID_MS_VRPG_ARCHETYPE_FEATURE_SCHOOL_OF_HEMOMANCY_CRIMSON_WEB">
+		<description>
+			<p>At 14th Level the number of creatures you can have Bonded to you doubles. In addition, when a Bonded creature within 120 feet of you drops to 0 hit points and isn't killed outright, you can use your reaction to transfer up to twice your wizard level in hit points from yourself to it; the creature regains that many hit points. Once you use this reaction, you can't use it again until you finish a short or long rest.</p>
+		</description>
+		<sheet action="Reaction" usage="1 / Short Rest">
+			<description>You can have twice as many Bonded creatures. When a Bonded creature within 120 feet drops to 0 hit points without being killed outright, transfer up to {{crimson web:transfer}} hit points from you to it; it regains that many.</description>
+		</sheet>
+		<rules>
+			<stat name="crimson web:transfer" value="level:wizard" />
+			<stat name="crimson web:transfer" value="level:wizard" />
+		</rules>
+	</element>
+
+</elements>

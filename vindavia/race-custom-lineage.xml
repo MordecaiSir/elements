@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <elements>
 	<info>
-		<name>Dragonborn</name>
-		<update version="0.1.4">
+		<name>Custom Lineage</name>
+		<update version="0.1.9">
 			<file name="race-custom-lineage.xml" url="https://raw.githubusercontent.com/MordecaiSir/elements/master/vindavia/race-custom-lineage.xml" />
 		</update>
 	</info>
@@ -11,30 +11,36 @@
 		<description>
 			<p>Instead of choosing one of the game's races for your character at 1st level, you can use the following traits to represent your character's lineage, giving you full control over how your character's origin shaped them:</p>
 			<p>
-				<span class="feature">Creature Type.</span>You are a humanoid. You determine your appearance and whether you resemble any of your kin.<br />
-				<span class="feature">Size.</span>You are Tiny, Small, Medium or Large (your choice).<br />
-				<span class="feature">Speed.</span>Your base walking speed is determined by your size.<br />
-				<span class="feature">Ability Score Increase.</span>One ability score of your choice increases by 2.<br />
-				<span class="feature">Feat.</span> You gain one feat of your choice for which you qualify.<br />
-				<span class="feature">Variable Trait.</span>You gain one of the following options of your choice: (a) darkvision with a range of 60 feet or (b) proficiency in one skill of your choice.<br />
-				<span class="feature">Languages.</span>You can speak, read, and write Common and one other language that you and your DM agree is appropriate for your character.<br />
+				<span class="feature">Creature Type.</span> You are a humanoid. You determine your appearance and whether you resemble any of your kin.<br />
+				<span class="feature">Size.</span> You are Tiny, Small, Medium or Large (your choice).<br />
+				<span class="feature">Speed.</span> Your base walking speed is determined by your size.<br />
+				<span class="feature">Ability Score Increase.</span> One ability score of your choice increases by 2.<br />
+				<span class="feature">Variable Traits.</span> You gain two of the following options of your choice: proficiency in two skills, one extra language, one feat for which you qualify, one damage resistance, or a second +2 to a different ability score. With your DM's approval, you may take a third option.<br />
+				<span class="feature">Movement.</span> You may optionally gain wings, a swimming speed or a climbing speed.<br />
+				<span class="feature">Sight.</span> You may optionally gain darkvision (15, 30 or 60 feet) or tremorsense (30, 60 or 90 feet).<br />
+				<span class="feature">Racial Features.</span> You may optionally choose up to five racial features, such as gliding, gills, natural weapons, keen senses, natural armor, a reactive blood type, regeneration, shapechanging, innate spellcasting and more.<br />
+				<span class="feature">Weaknesses.</span> Your DM may assign you weaknesses, such as a damage vulnerability or sunlight sensitivity.<br />
+				<span class="feature">Languages.</span> You can speak, read, and write Common. Take the Extra Language variable trait to learn another language.<br />
 			</p>
 			<p>Your race is considered to be a Custom Lineage for any game feature that requires a certain race, such as elf or dwarf.</p>
 		</description>
 		<sheet display="false" />
 		<rules>
 			<select type="Racial Trait" name="Size" supports="Custom Race Size" />
-            <select type="Racial Trait" name="Variable Trait" supports="Custom Race Variable Trait" number="2" />
+			<select type="Racial Trait" name="Variable Trait" supports="Custom Race Variable Trait" number="2" />
+			<select type="Racial Trait" name="Variable Trait" supports="Custom Race Variable Trait" number="1" optional="true" />
 			<select type="Racial Trait" name="Sight" supports="Custom Race Sight" optional="true"/>
-            <select type="Racial Trait" name="Racial Feature" supports="Custom Race Racial Trait" optional="true" number="5"/>
+			<select type="Racial Trait" name="Movement" supports="Custom Race Movement" optional="true" number="1" />
+			<select type="Racial Trait" name="Racial Feature" supports="Custom Race Racial Trait" optional="true" number="5"/>
+			<select type="Racial Trait" name="Weaknesses" supports="Custom Race Weakness" optional="true" number="2" />
 			<select type="Ability Score Improvement" name="Ability Score Improvement +2 (Custom Lineage)" supports="Custom Race ASI" />
 			<grant type="Language" id="ID_LANGUAGE_COMMON" requirements="!ID_MS_VRPG_OPTION_CUSTOMIZED_LANGUAGE" />
 		</rules>
 	</element>
 
-   <!-- Size -->
+	<!-- Size -->
 
-    <element name="Tiny" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_TINY">
+	<element name="Tiny" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_TINY">
 		<supports> Custom Race Size </supports>
 		<description>
 			<p>Your size is Tiny and your walking speed is 20 feet.</p>
@@ -43,7 +49,7 @@
 		<compendium display="false" />
 		<rules>
 			<grant type="Size" id="ID_SIZE_TINY" />
-            <stat name="innate speed" value="20" bonus="base" />
+			<stat name="innate speed" value="20" bonus="base" />
 		</rules>
 	</element>
 
@@ -56,7 +62,7 @@
 		<compendium display="false" />
 		<rules>
 			<grant type="Size" id="ID_SIZE_SMALL" />
-            <stat name="innate speed" value="25" bonus="base" />
+			<stat name="innate speed" value="25" bonus="base" />
 		</rules>
 	</element>
 
@@ -69,11 +75,11 @@
 		<compendium display="false" />
 		<rules>
 			<grant type="Size" id="ID_SIZE_MEDIUM" />
-            <stat name="innate speed" value="30" bonus="base" />
+			<stat name="innate speed" value="30" bonus="base" />
 		</rules>
 	</element>
 
-    <element name="Large" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_LARGE">
+	<element name="Large" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_LARGE">
 		<supports> Custom Race Size </supports>
 		<description>
 			<p>Your size is Large and your walking speed is 35 feet.</p>
@@ -82,16 +88,16 @@
 		<compendium display="false" />
 		<rules>
 			<grant type="Size" id="ID_SIZE_LARGE" />
-            <stat name="innate speed" value="35" bonus="base" />
+			<stat name="innate speed" value="35" bonus="base" />
 		</rules>
 	</element>
 
-   <!-- Variable Trait --> 
+	<!-- Variable Trait -->
 
 	<element name="Skill Proficiency" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SKILL_PROFICIENCY">
 		<supports> Custom Race Variable Trait </supports>
 		<description>
-			<p>Proficiency in two skill of your choice.</p>
+			<p>You gain proficiency in two skills of your choice.</p>
 		</description>
 		<sheet display="false" />
 		<compendium display="false" />
@@ -103,7 +109,7 @@
 	<element name="Extra Language" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_EXTRA_LANGUAGE">
 		<supports> Custom Race Variable Trait </supports>
 		<description>
-			<p>You know extra one language.</p>
+			<p>You learn one extra language of your choice.</p>
 		</description>
 		<sheet display="false" />
 		<compendium display="false" />
@@ -115,7 +121,7 @@
 	<element name="Feat" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_FEAT">
 		<supports> Custom Race Variable Trait </supports>
 		<description>
-			<p>You gain one feat of your choice.</p>
+			<p>You gain one feat of your choice for which you qualify.</p>
 		</description>
 		<sheet display="false" />
 		<compendium display="false" />
@@ -136,7 +142,19 @@
 		</rules>
 	</element>
 
-   <!-- Optional Sight Selection -->
+	<element name="Ability Score Improvement" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_ASI">
+		<supports> Custom Race Variable Trait </supports>
+		<description>
+			<p>One more ability score of your choice increases by 2. You can't choose an ability score you have already increased with this lineage.</p>
+		</description>
+		<sheet display="false" />
+		<compendium display="false" />
+		<rules>
+			<select type="Ability Score Improvement" name="Ability Score Improvement +2 (Custom Lineage)" supports="Custom Race ASI" />
+		</rules>
+	</element>
+
+	<!-- Optional Sight Selection -->
 
 	<element name="Darkvision" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_DARKVISION">
 		<supports> Custom Race Sight </supports>
@@ -162,7 +180,7 @@
 		</rules>
 	</element>
 
-	<element name="Normal Darkvision." type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_DARKVISION_RANGE_TWO">
+	<element name="Normal Darkvision" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_DARKVISION_RANGE_TWO">
 		<supports> Custom Race Darkvision Range </supports>
 		<description>
 			<p>Darkvision with a range of 30 feet.</p>
@@ -234,12 +252,60 @@
 		</rules>
 	</element>
 
-   <!-- Racial Feature -->
-
-    <element name="Wings" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_CUSTOM_RACE_OPTIONAL_FEATURE_WINGS">
-		<supports>Custom Race Racial Trait</supports>
+	<element name="Blindsight" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_BLINDSIGHT">
+		<supports> Custom Race Sight </supports>
 		<description>
-			With your wings, you have a flying speed equal to your walking speed if you aren’t wearing heavy armor and aren’t exceeding your carrying capacity.
+			<p>Choose the Blindsight range between 5, 15 and 25 feet.</p>
+		</description>
+		<sheet display="false" />
+		<compendium display="false" />
+		<rules>
+			<select type="Racial Trait" name="Blindsight Range" supports="Custom Race Blindsight Range" />
+		</rules>
+	</element>
+
+	<element name="Lesser Blindsight" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_BLINDSIGHT_RANGE_ONE">
+		<supports> Custom Race Blindsight Range </supports>
+		<description>
+			<p>Blindsight with a range of 5 feet.</p>
+		</description>
+		<sheet display="false" />
+		<compendium display="false" />
+		<rules>
+			<grant type="Vision" id="ID_VISION_LESSER_BLINDSIGHT" />
+		</rules>
+	</element>
+
+	<element name="Normal Blindsight" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_BLINDSIGHT_RANGE_TWO">
+		<supports> Custom Race Blindsight Range </supports>
+		<description>
+			<p>Blindsight with a range of 15 feet.</p>
+		</description>
+		<sheet display="false" />
+		<compendium display="false" />
+		<rules>
+			<grant type="Vision" id="ID_VISION_BLINDSIGHT" />
+		</rules>
+	</element>
+
+	<element name="Superior Blindsight" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_BLINDSIGHT_RANGE_THREE">
+		<supports> Custom Race Blindsight Range </supports>
+		<description>
+			<p>Blindsight with a range of 25 feet.</p>
+		</description>
+		<sheet display="false" />
+		<compendium display="false" />
+		<rules>
+			<grant type="Vision" id="ID_VISION_SUPERIOR_BLINDSIGHT" />
+		</rules>
+	</element>
+
+	<!-- Movement (wings, swimming, climbing) -->
+
+	<element name="Wings" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_CUSTOM_RACE_OPTIONAL_FEATURE_WINGS">
+		<supports> Custom Race Movement </supports>
+		<description>
+			<p>With your wings, you have a flying speed equal to your walking speed if you aren’t wearing heavy armor and aren’t exceeding your carrying capacity.</p>
 		</description>
 		<sheet display="false" />
 		<rules>
@@ -248,9 +314,9 @@
 	</element>
 
 	<element name="Swimming" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_CUSTOM_RACE_OPTIONAL_FEATURE_SWIM">
-		<supports>Custom Race Racial Trait</supports>
+		<supports> Custom Race Movement </supports>
 		<description>
-			You have a swimming speed equal to your walking speed if you aren’t wearing heavy armor and aren’t exceeding your carrying capacity.
+			<p>You have a swimming speed equal to your walking speed if you aren’t wearing heavy armor and aren’t exceeding your carrying capacity.</p>
 		</description>
 		<sheet display="false" />
 		<rules>
@@ -259,9 +325,9 @@
 	</element>
 
 	<element name="Climbing" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_CUSTOM_RACE_OPTIONAL_FEATURE_CLIMB">
-		<supports>Custom Race Racial Trait</supports>
+		<supports> Custom Race Movement </supports>
 		<description>
-			You have a climbing speed equal to your walking speed if you aren’t wearing heavy armor and aren’t exceeding your carrying capacity.
+			<p>You have a climbing speed equal to your walking speed if you aren’t wearing heavy armor and aren’t exceeding your carrying capacity.</p>
 		</description>
 		<sheet display="false" />
 		<rules>
@@ -269,14 +335,18 @@
 		</rules>
 	</element>
 
+	<!-- Racial Feature -->
+
 	<element name="Gills" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_CUSTOM_RACE_OPTIONAL_FEATURE_GILLS">
 		<supports>Custom Race Racial Trait</supports>
 		<description>
-			You can breathe underwater normally.
+			<p>You can breathe underwater normally.</p>
 		</description>
 		<sheet>
-			<p>You can breathe underwater normally.</p>
+			<description>You can breathe underwater normally.</description>
 		</sheet>
+		<compendium display="false" />
+		<rules />
 	</element>
 
 	<element name="Shapechange" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHAPECHANGE_OPTIONS">
@@ -291,9 +361,11 @@
 		</rules>
 	</element>
 
-	 <element name="Cantrips" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_CUSTOM_RACE_OPTIONAL_FEATURE_CANTRIPS">
+	<element name="Cantrips" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_CUSTOM_RACE_OPTIONAL_FEATURE_CANTRIPS">
 		<supports>Custom Race Racial Trait</supports>
-		<description>You learn two cantrips from any list and choose one ability to counted as spellcasting.</description>
+		<description>
+			<p>You learn two cantrips from any spell list. Choose Intelligence, Wisdom or Charisma as the spellcasting ability for these cantrips.</p>
+		</description>
 		<sheet display="false" />
 		<compendium display="false" />
 		<rules>
@@ -304,7 +376,9 @@
 
 	<element name="Spell Casting" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_CUSTOM_RACE_OPTIONAL_FEATURE_SPELL_CASTING">
 		<supports>Custom Race Racial Trait</supports>
-		<description>You learn three spells acording to your level. On level one you know one first level spell, on level three you know one second level spell and on level five you know one third level spell. You can cast these spells once per day.</description>
+		<description>
+			<p>You learn three spells as you level up: one 1st-level spell at 1st level, one 2nd-level spell at 3rd level and one 3rd-level spell at 5th level. Choose Intelligence, Wisdom or Charisma as the spellcasting ability for these spells. You can cast each of these spells once per long rest.</p>
+		</description>
 		<sheet display="false" />
 		<compendium display="false" />
 		<rules>
@@ -316,16 +390,6 @@
 			<stat name="custom race spells:spellcasting:slots:2" value="1" level="3" />
 			<stat name="custom race spells:spellcasting:slots:3" value="1" level="5" />
 		</rules>
-	</element>
-
-	<element name="Claws" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_CUSTOM_RACE_OPTIONAL_FEATURE_CLAWS">
-		<supports>Custom Race Racial Trait</supports>
-		<description>Your Claws are natural weapons, which you can use to make unarmed strikes. If you hit with them, you deal slashing damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike.</description>
-		<sheet>
-			<description>Your Claws are natural weapons, which you can use to make unarmed strikes. If you hit with them, you deal slashing damage equal to 1d4 + {{strength:modifier}}, instead of the bludgeoning damage.</description>
-		</sheet>
-		<compendium display="false" />
-		<rules />
 	</element>
 
 	<element name="Powerful Build" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_POWERFUL_BUILD">
@@ -390,6 +454,216 @@
 		<rules />
 	</element>
 
+	<element name="Reactive Blood" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_REACTIVE_BLOOD">
+		<supports> Custom Race Racial Trait </supports>
+		<description>
+			<p>Choose one type of blood: Acidic, Poisonous, Hot or Cold. When a creature within 5 feet of you hits you with an attack, it takes damage of the chosen type equal to your Constitution modifier (minimum of 1).</p>
+		</description>
+		<sheet display="false" />
+		<compendium display="false" />
+		<rules>
+			<select type="Racial Trait" name="Blood Type" supports="Custom Race Blood Type" />
+		</rules>
+	</element>
+
+	<element name="Mimicry" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_MIMICRY">
+		<supports> Custom Race Racial Trait </supports>
+		<description>
+			<p>You can mimic sounds you have heard, including voices. A creature that hears the sounds can tell they are imitations with a successful Wisdom (Insight) check against your Charisma (Deception) check.</p>
+		</description>
+		<sheet>
+			<description>You can mimic sounds you have heard, including voices. A creature that hears the sounds can tell they are imitations with a successful Wisdom (Insight) check against your Charisma (Deception) check.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Light Fall" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_LIGHT_FALL">
+		<supports> Custom Race Racial Trait </supports>
+		<description>
+			<p>When you fall, you can use your reaction to reduce the falling damage you take by an amount equal to two times your level.</p>
+		</description>
+		<sheet action="Reaction">
+			<description>When you fall, you can use your reaction to reduce the falling damage you take by {{light fall:reduce}}.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules>
+			<stat name="light fall:reduce" value="level"/>
+			<stat name="light fall:reduce" value="level"/>
+		</rules>
+	</element>
+
+	<element name="Gliding" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_GLIDING">
+		<supports> Custom Race Racial Trait </supports>
+		<description>
+			<p>When you fall and aren't incapacitated, you can use your reaction to glide. You take no falling damage and you can move horizontally up to your walking speed during the fall. You can't glide while wearing heavy armor or exceeding your carrying capacity.</p>
+		</description>
+		<sheet action="Reaction">
+			<description>When you fall and aren't incapacitated, you can use your reaction to glide. You take no falling damage and you can move horizontally up to your walking speed during the fall. You can't glide while wearing heavy armor or exceeding your carrying capacity.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Relentless Endurance" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_RELENTLESS_ENDURANCE">
+		<supports> Custom Race Racial Trait </supports>
+		<description>
+			<p>When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. Once you use this trait, you can't do so again until you finish a long rest.</p>
+		</description>
+		<sheet usage="1/Long Rest">
+			<description>When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Natural Weapons" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_NATURAL_WEAPONS">
+		<supports> Custom Race Racial Trait </supports>
+		<description>
+			<p>Your body has natural weapons. Choose up to two of the following: Bite, Claws, Horns or Tail. Each of them can be used to make unarmed strikes.</p>
+		</description>
+		<sheet display="false" />
+		<compendium display="false" />
+		<rules>
+			<select type="Racial Trait" name="Natural Weapon" supports="Custom Race Natural Weapon" number="2" />
+		</rules>
+	</element>
+
+	<element name="Keen Senses" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_KEEN_SENSES">
+		<supports> Custom Race Racial Trait </supports>
+		<description>
+			<p>Choose up to two of the following: Keen Sight, Keen Smell or Keen Hearing.</p>
+		</description>
+		<sheet display="false" />
+		<compendium display="false" />
+		<rules>
+			<select type="Racial Trait" name="Keen Sense" supports="Custom Race Keen Sense" number="1" />
+			<select type="Racial Trait" name="Keen Sense" supports="Custom Race Keen Sense" number="1" optional="true" />
+		</rules>
+	</element>
+
+	<element name="Menacing" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_MENACING">
+		<supports> Custom Race Racial Trait </supports>
+		<description>
+			<p>You gain proficiency in the Intimidation skill.</p>
+		</description>
+		<sheet display="false" />
+		<compendium display="false" />
+		<rules>
+			<grant type="Proficiency" id="ID_PROFICIENCY_SKILL_INTIMIDATION" />
+		</rules>
+	</element>
+
+	<!-- Telepathy (hidden for now)
+
+	<element name="Telepathy" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_TELEPATHY">
+		<supports> Custom Race Racial Trait </supports>
+		<description>
+			<p>You can communicate telepathically with any creature you can see within 30 feet of you. The creature doesn't need to share a language with you, but it must be able to understand at least one language.</p>
+		</description>
+		<sheet>
+			<description>You can communicate telepathically with any creature you can see within 30 feet of you. The creature must be able to understand at least one language.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+	-->
+
+	<!-- Nimble Escape (hidden for now)
+
+	<element name="Nimble Escape" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_NIMBLE_ESCAPE">
+		<supports> Custom Race Racial Trait </supports>
+		<description>
+			<p>You can take the Disengage or Hide action as a bonus action on each of your turns.</p>
+		</description>
+		<sheet action="Bonus Action">
+			<description>You can take the Disengage or Hide action as a bonus action on each of your turns.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+	-->
+
+	<element name="Regeneration" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_REGENERATION">
+		<supports> Custom Race Racial Trait </supports>
+		<description>
+			<p>At the start of each of your turns, if you have at least 1 hit point, you regain hit points equal to half your proficiency bonus (rounded down). Choose two damage types: if you take damage of either of those types, you don't regain hit points from this trait at the start of your next turn.</p>
+		</description>
+		<sheet>
+			<description>At the start of each of your turns, if you have at least 1 hit point, you regain {{proficiency:half}} hit points. If you take damage of one of the two types chosen below, you don't regain hit points from this trait at the start of your next turn.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules>
+			<select type="Racial Trait" name="Regeneration Weakness" supports="Custom Race Regeneration Weakness" number="2" />
+		</rules>
+	</element>
+
+	<!-- Naturally Stealthy (hidden for now)
+
+	<element name="Naturally Stealthy" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_NATURALLY_STEALTHY">
+		<supports> Custom Race Racial Trait </supports>
+		<description>
+			<p>You can attempt to hide even when you are obscured only by a creature that is at least one size larger than you.</p>
+		</description>
+		<sheet>
+			<description>You can attempt to hide even when you are obscured only by a creature that is at least one size larger than you.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+	-->
+
+	<element name="Standing Leap" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_STANDING_LEAP">
+		<supports> Custom Race Racial Trait </supports>
+		<description>
+			<p>Your long jump is up to 25 feet and your high jump is up to 15 feet, with or without a running start.</p>
+		</description>
+		<sheet>
+			<description>Your long jump is up to 25 feet and your high jump is up to 15 feet, with or without a running start.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Hidden Step" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_HIDDEN_STEP">
+		<supports> Custom Race Racial Trait </supports>
+		<description>
+			<p>As a bonus action, you can magically turn invisible until the start of your next turn or until you attack, make a damage roll, or force someone to make a saving throw. Once you use this trait, you can't use it again until you finish a short or long rest.</p>
+		</description>
+		<sheet action="Bonus Action" usage="1/Short Rest">
+			<description>As a bonus action, you can magically turn invisible until the start of your next turn or until you attack, make a damage roll, or force someone to make a saving throw.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<!-- Surprise Attack (hidden for now)
+
+	<element name="Surprise Attack" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SURPRISE_ATTACK">
+		<supports> Custom Race Racial Trait </supports>
+		<description>
+			<p>If you surprise a creature and hit it with an attack on your first turn in combat, the attack deals an extra 2d6 damage to it. You can use this trait only once per combat.</p>
+		</description>
+		<sheet>
+			<description>If you surprise a creature and hit it with an attack on your first turn in combat, the attack deals an extra 2d6 damage to it. You can use this trait only once per combat.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+	-->
+
+	<element name="Pack Tactics" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_PACK_TACTICS">
+		<supports> Custom Race Racial Trait </supports>
+		<description>
+			<p>You have advantage on an attack roll against a creature if at least one of your allies who also has the Pack Tactics trait is within 5 feet of the creature and the ally isn't incapacitated.</p>
+		</description>
+		<sheet>
+			<description>You have advantage on an attack roll against a creature if at least one of your allies who also has the Pack Tactics trait is within 5 feet of the creature and the ally isn't incapacitated.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
 	<element name="Natural Armor" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_NATURAL_ARMOR_OPTIONS">
 		<supports> Custom Race Racial Trait </supports>
 		<description>
@@ -399,18 +673,6 @@
 		<compendium display="false" />
 		<rules>
 			<select type="Racial Trait" name="Natural Armor Selection" supports="Custom Race Natural Armor Options" />
-		</rules>
-	</element>
-
-	<element name="Vulnerability" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_VULNERABILITY">
-		<supports> Custom Race Racial Trait </supports>
-		<description>
-			<p>You gain one damage vulnerability of your choice.</p>
-		</description>
-		<sheet display="false" />
-		<compendium display="false" />
-		<rules>
-			<select type="Racial Trait" name="Damage Vulnerability Selection" supports="Damage Vulnerability Selection"/>
 		</rules>
 	</element>
 
@@ -426,81 +688,107 @@
 		<rules />
 	</element>
 
-   <!-- Ability Score Improvement 2 -->
+	<!-- Ability Score Improvement 2 -->
 
-    <element name="Strength" type="Ability Score Improvement" source="Vindaiva RPG" id="ID_MS_VRPG_ASI_STRENGTH">
-        <compendium display="false" />
-        <supports> Custom Race ASI </supports>
-        <description>
-            <p>Your Strength score increases by 2.</p>
-        </description>
-        <sheet display="false" />
-        <rules>
-            <stat name="strength" value="2" alt="Custom Lineage" />
-        </rules>
-    </element>
+	<element name="Strength" type="Ability Score Improvement" source="Vindavia RPG" id="ID_MS_VRPG_ASI_STRENGTH">
+		<compendium display="false" />
+		<supports> Custom Race ASI </supports>
+		<description>
+			<p>Your Strength score increases by 2.</p>
+		</description>
+		<sheet display="false" />
+		<rules>
+			<stat name="strength" value="2" alt="Custom Lineage" />
+		</rules>
+	</element>
 
-    <element name="Dexterity" type="Ability Score Improvement" source="Vindaiva RPG" id="ID_MS_VRPG_ASI_DEXTERITY">
-        <compendium display="false" />
-        <supports> Custom Race ASI </supports>
-        <description>
-            <p>Your Dexterity score increases by 2.</p>
-        </description>
-        <sheet display="false" />
-        <rules>
-            <stat name="dexterity" value="2" alt="Custom Lineage" />
-        </rules>
-    </element>
+	<element name="Dexterity" type="Ability Score Improvement" source="Vindavia RPG" id="ID_MS_VRPG_ASI_DEXTERITY">
+		<compendium display="false" />
+		<supports> Custom Race ASI </supports>
+		<description>
+			<p>Your Dexterity score increases by 2.</p>
+		</description>
+		<sheet display="false" />
+		<rules>
+			<stat name="dexterity" value="2" alt="Custom Lineage" />
+		</rules>
+	</element>
 
-    <element name="Constitution" type="Ability Score Improvement" source="Vindaiva RPG" id="ID_MS_VRPG_ASI_CONSTITUTION">
-        <compendium display="false" />
-        <supports> Custom Race ASI </supports>
-        <description>
-            <p>Your Constitution score increases by 2.</p>
-        </description>
-        <sheet display="false" />
-        <rules>
-            <stat name="constitution" value="2" alt="Custom Lineage" />
-        </rules>
-    </element>
+	<element name="Constitution" type="Ability Score Improvement" source="Vindavia RPG" id="ID_MS_VRPG_ASI_CONSTITUTION">
+		<compendium display="false" />
+		<supports> Custom Race ASI </supports>
+		<description>
+			<p>Your Constitution score increases by 2.</p>
+		</description>
+		<sheet display="false" />
+		<rules>
+			<stat name="constitution" value="2" alt="Custom Lineage" />
+		</rules>
+	</element>
 
-    <element name="Intelligence" type="Ability Score Improvement" source="Vindaiva RPG" id="ID_MS_VRPG_ASI_INTELLIGENCE">
-        <compendium display="false" />
-        <supports> Custom Race ASI </supports>
-        <description>
-            <p>Your Intelligence score increases by 2.</p>
-        </description>
-        <sheet display="false" />
-        <rules>
-            <stat name="intelligence" value="2" alt="Custom Lineage" />
-        </rules>
-    </element>
+	<element name="Intelligence" type="Ability Score Improvement" source="Vindavia RPG" id="ID_MS_VRPG_ASI_INTELLIGENCE">
+		<compendium display="false" />
+		<supports> Custom Race ASI </supports>
+		<description>
+			<p>Your Intelligence score increases by 2.</p>
+		</description>
+		<sheet display="false" />
+		<rules>
+			<stat name="intelligence" value="2" alt="Custom Lineage" />
+		</rules>
+	</element>
 
-    <element name="Wisdom" type="Ability Score Improvement" source="Vindaiva RPG" id="ID_MS_VRPG_ASI_WISDOM">
-        <compendium display="false" />
-        <supports> Custom Race ASI </supports>
-        <description>
-            <p>Your Wisdom score increases by 2.</p>
-        </description>
-        <sheet display="false" />
-        <rules>
-            <stat name="wisdom" value="2" alt="Custom Lineage" />
-        </rules>
-    </element>
+	<element name="Wisdom" type="Ability Score Improvement" source="Vindavia RPG" id="ID_MS_VRPG_ASI_WISDOM">
+		<compendium display="false" />
+		<supports> Custom Race ASI </supports>
+		<description>
+			<p>Your Wisdom score increases by 2.</p>
+		</description>
+		<sheet display="false" />
+		<rules>
+			<stat name="wisdom" value="2" alt="Custom Lineage" />
+		</rules>
+	</element>
 
-    <element name="Charisma" type="Ability Score Improvement" source="Vindaiva RPG" id="ID_MS_VRPG_ASI_CHARISMA">
-        <compendium display="false" />
-        <supports> Custom Race ASI </supports>
-        <description>
-            <p>Your Charisma score increases by 2.</p>
-        </description>
-        <sheet display="false" />
-        <rules>
-            <stat name="charisma" value="2" alt="Custom Lineage" />
-        </rules>
-    </element>
+	<element name="Charisma" type="Ability Score Improvement" source="Vindavia RPG" id="ID_MS_VRPG_ASI_CHARISMA">
+		<compendium display="false" />
+		<supports> Custom Race ASI </supports>
+		<description>
+			<p>Your Charisma score increases by 2.</p>
+		</description>
+		<sheet display="false" />
+		<rules>
+			<stat name="charisma" value="2" alt="Custom Lineage" />
+		</rules>
+	</element>
 
-   <!-- Damage Resistance Selection -->
+	<!-- Weaknesses (assigned by the DM) -->
+
+	<element name="Vulnerability" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_VULNERABILITY">
+		<supports> Custom Race Weakness </supports>
+		<description>
+			<p>You gain one damage vulnerability of your choice.</p>
+		</description>
+		<sheet display="false" />
+		<compendium display="false" />
+		<rules>
+			<select type="Racial Trait" name="Damage Vulnerability Selection" supports="Damage Vulnerability Selection" number="2"/>
+		</rules>
+	</element>
+
+	<element name="Sunlight Sensitivity" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SUNLIGHT_SENSITIVITY">
+		<supports> Custom Race Weakness </supports>
+		<description>
+			<p>You have disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight when you, the target of your attack, or whatever you are trying to perceive is in direct sunlight.</p>
+		</description>
+		<sheet>
+			<description>You have disadvantage on attack rolls and on Wisdom (Perception) checks that rely on sight when you, the target of your attack, or whatever you are trying to perceive is in direct sunlight.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<!-- Damage Resistance Selection -->
 
 	<element name="Acid" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_ACID_RESISTANCE">
 		<supports> Damage Resistance Selection </supports>
@@ -574,7 +862,7 @@
 		</rules>
 	</element>
 
-	<element name="Poison" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_POISON_RESISTANCE">
+	<element name="Poison" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_POISON_DAMAGE_RESISTANCE">
 		<supports> Damage Resistance Selection </supports>
 		<description>
 			<p>You gain resistance to Poison damage.</p>
@@ -658,9 +946,305 @@
 		</rules>
 	</element>
 
-   <!-- Shapechange Selection -->
+	<!-- Blood Type Selection -->
 
-   	<element name="Partial Shapechange (Doppelganger)" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHAPECHANGE_DOPPELGANGER">
+	<element name="Acidic Blood" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_BLOOD_ACIDIC">
+		<supports> Custom Race Blood Type </supports>
+		<description>
+			<p>Your blood is a corrosive acid. When a creature within 5 feet of you hits you with an attack, it takes acid damage equal to your Constitution modifier (minimum of 1).</p>
+		</description>
+		<sheet>
+			<description>When a creature within 5 feet of you hits you with an attack, it takes acid damage equal to your Constitution modifier ({{constitution:modifier}}, minimum of 1).</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Poisonous Blood" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_BLOOD_POISONOUS">
+		<supports> Custom Race Blood Type </supports>
+		<description>
+			<p>Your blood is laced with venom. When a creature within 5 feet of you hits you with an attack, it takes poison damage equal to your Constitution modifier (minimum of 1).</p>
+		</description>
+		<sheet>
+			<description>When a creature within 5 feet of you hits you with an attack, it takes poison damage equal to your Constitution modifier ({{constitution:modifier}}, minimum of 1).</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Hot Blood" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_BLOOD_HOT">
+		<supports> Custom Race Blood Type </supports>
+		<description>
+			<p>Your blood runs scorching hot. When a creature within 5 feet of you hits you with an attack, it takes fire damage equal to your Constitution modifier (minimum of 1).</p>
+		</description>
+		<sheet>
+			<description>When a creature within 5 feet of you hits you with an attack, it takes fire damage equal to your Constitution modifier ({{constitution:modifier}}, minimum of 1).</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Cold Blood" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_BLOOD_COLD">
+		<supports> Custom Race Blood Type </supports>
+		<description>
+			<p>Your blood runs freezing cold. When a creature within 5 feet of you hits you with an attack, it takes cold damage equal to your Constitution modifier (minimum of 1).</p>
+		</description>
+		<sheet>
+			<description>When a creature within 5 feet of you hits you with an attack, it takes cold damage equal to your Constitution modifier ({{constitution:modifier}}, minimum of 1).</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<!-- Natural Weapon Selection -->
+
+	<element name="Claw" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_NATURAL_WEAPON_CLAW">
+		<supports> Custom Race Natural Weapon </supports>
+		<description>
+			<p>Your Claws are natural weapons, which you can use to make unarmed strikes. If you hit with them, you deal slashing damage equal to 1d4 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike.</p>
+		</description>
+		<sheet>
+			<description>Your Claws are natural weapons, which you can use to make unarmed strikes. If you hit with them, you deal slashing damage equal to 1d4 + {{strength:modifier}}, instead of the bludgeoning damage.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Bite" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_NATURAL_WEAPON_BITE">
+		<supports> Custom Race Natural Weapon </supports>
+		<description>
+			<p>You have a maw full of sharp teeth. Your Bite is a natural weapon, which you can use to make unarmed strikes. If you hit with it, you deal piercing damage equal to 1d6 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike.</p>
+		</description>
+		<sheet>
+			<description>Your Bite is a natural weapon, which you can use to make unarmed strikes. If you hit with it, you deal piercing damage equal to 1d6 + {{strength:modifier}}, instead of the bludgeoning damage normal for an unarmed strike.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Horns" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_NATURAL_WEAPON_HORNS">
+		<supports> Custom Race Natural Weapon </supports>
+		<description>
+			<p>You have horns on your head that you can gore with. Your Horns is a natural weapon, which you can use to make unarmed strikes. If you hit with it, you deal piercing damage equal to 1d6 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike.</p>
+		</description>
+		<sheet>
+			<description>Your Horns is a natural weapon, which you can use to make unarmed strikes. If you hit with it, you deal piercing damage equal to 1d6 + {{strength:modifier}}, instead of the bludgeoning damage normal for an unarmed strike.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Tail" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_NATURAL_WEAPON_TAIL">
+		<supports> Custom Race Natural Weapon </supports>
+		<description>
+			<p>You have a strong tail you can lash out with, even when your hands are full. Your Tail is a natural weapon, which you can use to make unarmed strikes. If you hit with it, you deal bludgeoning damage equal to 1d6 + your Strength modifier, instead of the bludgeoning damage normal for an unarmed strike.</p>
+		</description>
+		<sheet>
+			<description>Your Tail is a natural weapon, which you can use to make unarmed strikes. If you hit with it, you deal bludgeoning damage equal to 1d6 + {{strength:modifier}}, instead of the bludgeoning damage normal for an unarmed strike.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<!-- Keen Sense Selection -->
+
+	<element name="Keen Sight" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_KEEN_SIGHT">
+		<supports> Custom Race Keen Sense </supports>
+		<description>
+			<p>Your eyes are exceptionally sharp. You have advantage on Wisdom (Perception) checks that rely on sight.</p>
+		</description>
+		<sheet>
+			<description>You have advantage on Wisdom (Perception) checks that rely on sight.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Keen Smell" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_KEEN_SMELL">
+		<supports> Custom Race Keen Sense </supports>
+		<description>
+			<p>Your sense of smell is exceptionally sharp. You have advantage on Wisdom (Perception) checks that rely on smell.</p>
+		</description>
+		<sheet>
+			<description>You have advantage on Wisdom (Perception) checks that rely on smell.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Keen Hearing" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_KEEN_HEARING">
+		<supports> Custom Race Keen Sense </supports>
+		<description>
+			<p>Your ears are exceptionally sharp. You have advantage on Wisdom (Perception) checks that rely on hearing.</p>
+		</description>
+		<sheet>
+			<description>You have advantage on Wisdom (Perception) checks that rely on hearing.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<!-- Regeneration Weakness Selection -->
+
+	<element name="Suppressed by Acid" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_REGENERATION_WEAKNESS_ACID">
+		<supports> Custom Race Regeneration Weakness </supports>
+		<description>
+			<p>If you take acid damage, you don't regain hit points from Regeneration at the start of your next turn.</p>
+		</description>
+		<sheet>
+			<description>Regeneration doesn't work at the start of your next turn if you take acid damage.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Suppressed by Cold" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_REGENERATION_WEAKNESS_COLD">
+		<supports> Custom Race Regeneration Weakness </supports>
+		<description>
+			<p>If you take cold damage, you don't regain hit points from Regeneration at the start of your next turn.</p>
+		</description>
+		<sheet>
+			<description>Regeneration doesn't work at the start of your next turn if you take cold damage.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Suppressed by Fire" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_REGENERATION_WEAKNESS_FIRE">
+		<supports> Custom Race Regeneration Weakness </supports>
+		<description>
+			<p>If you take fire damage, you don't regain hit points from Regeneration at the start of your next turn.</p>
+		</description>
+		<sheet>
+			<description>Regeneration doesn't work at the start of your next turn if you take fire damage.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Suppressed by Force" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_REGENERATION_WEAKNESS_FORCE">
+		<supports> Custom Race Regeneration Weakness </supports>
+		<description>
+			<p>If you take force damage, you don't regain hit points from Regeneration at the start of your next turn.</p>
+		</description>
+		<sheet>
+			<description>Regeneration doesn't work at the start of your next turn if you take force damage.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Suppressed by Lightning" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_REGENERATION_WEAKNESS_LIGHTNING">
+		<supports> Custom Race Regeneration Weakness </supports>
+		<description>
+			<p>If you take lightning damage, you don't regain hit points from Regeneration at the start of your next turn.</p>
+		</description>
+		<sheet>
+			<description>Regeneration doesn't work at the start of your next turn if you take lightning damage.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Suppressed by Necrotic" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_REGENERATION_WEAKNESS_NECROTIC">
+		<supports> Custom Race Regeneration Weakness </supports>
+		<description>
+			<p>If you take necrotic damage, you don't regain hit points from Regeneration at the start of your next turn.</p>
+		</description>
+		<sheet>
+			<description>Regeneration doesn't work at the start of your next turn if you take necrotic damage.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Suppressed by Poison" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_REGENERATION_WEAKNESS_POISON">
+		<supports> Custom Race Regeneration Weakness </supports>
+		<description>
+			<p>If you take poison damage, you don't regain hit points from Regeneration at the start of your next turn.</p>
+		</description>
+		<sheet>
+			<description>Regeneration doesn't work at the start of your next turn if you take poison damage.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Suppressed by Psychic" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_REGENERATION_WEAKNESS_PSYCHIC">
+		<supports> Custom Race Regeneration Weakness </supports>
+		<description>
+			<p>If you take psychic damage, you don't regain hit points from Regeneration at the start of your next turn.</p>
+		</description>
+		<sheet>
+			<description>Regeneration doesn't work at the start of your next turn if you take psychic damage.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Suppressed by Radiant" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_REGENERATION_WEAKNESS_RADIANT">
+		<supports> Custom Race Regeneration Weakness </supports>
+		<description>
+			<p>If you take radiant damage, you don't regain hit points from Regeneration at the start of your next turn.</p>
+		</description>
+		<sheet>
+			<description>Regeneration doesn't work at the start of your next turn if you take radiant damage.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Suppressed by Thunder" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_REGENERATION_WEAKNESS_THUNDER">
+		<supports> Custom Race Regeneration Weakness </supports>
+		<description>
+			<p>If you take thunder damage, you don't regain hit points from Regeneration at the start of your next turn.</p>
+		</description>
+		<sheet>
+			<description>Regeneration doesn't work at the start of your next turn if you take thunder damage.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Suppressed by Bludgeoning" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_REGENERATION_WEAKNESS_BLUDGEONING">
+		<supports> Custom Race Regeneration Weakness </supports>
+		<description>
+			<p>If you take bludgeoning damage, you don't regain hit points from Regeneration at the start of your next turn.</p>
+		</description>
+		<sheet>
+			<description>Regeneration doesn't work at the start of your next turn if you take bludgeoning damage.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Suppressed by Piercing" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_REGENERATION_WEAKNESS_PIERCING">
+		<supports> Custom Race Regeneration Weakness </supports>
+		<description>
+			<p>If you take piercing damage, you don't regain hit points from Regeneration at the start of your next turn.</p>
+		</description>
+		<sheet>
+			<description>Regeneration doesn't work at the start of your next turn if you take piercing damage.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<element name="Suppressed by Slashing" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_REGENERATION_WEAKNESS_SLASHING">
+		<supports> Custom Race Regeneration Weakness </supports>
+		<description>
+			<p>If you take slashing damage, you don't regain hit points from Regeneration at the start of your next turn.</p>
+		</description>
+		<sheet>
+			<description>Regeneration doesn't work at the start of your next turn if you take slashing damage.</description>
+		</sheet>
+		<compendium display="false" />
+		<rules />
+	</element>
+
+	<!-- Shapechange Selection -->
+
+	<element name="Partial Shapechange (Doppelganger)" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_SHAPECHANGE_DOPPELGANGER">
 		<supports> Custom Race Shapechange Options </supports>
 		<description>
 			<p>As an action, you change your appearance and your voice. You determine the specifics of the changes, including your coloration and hair length. You can make yourself appear as a member of another race, though none of your game statistics change. You can't duplicate the appearance of an individual you've never seen, and you must adopt a form that has the same basic arrangement of limbs that you have. Your clothing and equipment aren't changed by this trait.</p>
@@ -682,7 +1266,7 @@
 		<compendium display="false" />
 	</element>
 
-   <!-- Spellcasting Selection -->
+	<!-- Spellcasting Selection -->
 
 	<element name="Intelligence Casting" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_CUSTOM_RACE_OPTIONAL_FEATURE_CANTRIPS_SELECTION_INT_CANTRIP">
 		<supports>Custom Race Spellcasting Options Cantrips</supports>
@@ -732,7 +1316,7 @@
 		<spellcasting name="Custom Race Spells" ability="Charisma" allowReplace="true"></spellcasting>
 	</element>
 
-   <!-- Natural Armor Selection -->
+	<!-- Natural Armor Selection -->
 
 	<element name="Light Natural Armor" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_CUSTOM_RACE_OPTIONAL_FEATURE_NATURAL_ARMOR_SELECTION_LIGHT">
 		<supports>Custom Race Natural Armor Options</supports>
@@ -788,7 +1372,7 @@
 		</rules>
 	</element>
 
-   <!-- Damage Vulnerability Selection -->
+	<!-- Damage Vulnerability Selection -->
 
 	<element name="Acid" type="Racial Trait" source="Vindavia RPG" id="ID_MS_VRPG_RACIAL_TRAIT_ACID_VULNERABILITY">
 		<supports> Damage Vulnerability Selection </supports>
@@ -822,7 +1406,7 @@
 		<sheet display="false" />
 		<compendium display="false" />
 		<rules>
-			<grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_VULNERABILITYE_FIRE" />
+			<grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_VULNERABILITY_FIRE" />
 		</rules>
 	</element>
 
